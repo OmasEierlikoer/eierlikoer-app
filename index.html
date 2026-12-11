@@ -12,11 +12,11 @@
 :root{
   --cream:#FBF6EA;--paper:#FFFDF8;--ink:#1C2B23;--muted:#66756B;--line:#E9DFCA;--line2:#F1EADA;
   --fir:#1F3D2E;--fir2:#2B5240;--fir-soft:#E4ECE5;--fir-soft2:#D6E3D9;
-  --nog:#F2C94C;--nog-deep:#E3B32C;--nog-soft:#FBF0CC;--gold:#B8893B;--berry:#A23B3B;--berry-soft:#F6E3E0;
+  --nog:#E8CD88;--nog-deep:#DDBF72;--nog-soft:#F8EFD6;--gold:#B8893B;--berry:#A23B3B;--berry-soft:#F6E3E0;
   --display:'Young Serif','Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,serif;
   --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   --tabbar-h:64px;
-  --stars:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%23F2C94C' fill-opacity='.11'%3E%3Cpath d='M22 14l1.7 4.6 4.6 1.7-4.6 1.7L22 26.6l-1.7-4.6-4.6-1.7 4.6-1.7z'/%3E%3Cpath d='M98 66l1 2.9 2.9 1-2.9 1-1 2.9-1-2.9-2.9-1 2.9-1z'/%3E%3Ccircle cx='62' cy='112' r='1.5'/%3E%3Ccircle cx='120' cy='24' r='1.1'/%3E%3Ccircle cx='34' cy='78' r='1'/%3E%3C/g%3E%3C/svg%3E");
+  --stars:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%23E8CD88' fill-opacity='.10'%3E%3Cpath d='M22 14l1.7 4.6 4.6 1.7-4.6 1.7L22 26.6l-1.7-4.6-4.6-1.7 4.6-1.7z'/%3E%3Cpath d='M98 66l1 2.9 2.9 1-2.9 1-1 2.9-1-2.9-2.9-1 2.9-1z'/%3E%3Ccircle cx='62' cy='112' r='1.5'/%3E%3Ccircle cx='120' cy='24' r='1.1'/%3E%3Ccircle cx='34' cy='78' r='1'/%3E%3C/g%3E%3C/svg%3E");
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;color-scheme:light}
@@ -61,11 +61,14 @@ main{padding:0 clamp(18px,4vw,48px) 56px;max-width:1260px;width:100%}
 .sync-state{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap;padding-right:6px}
 .sync-state::before{content:'';width:8px;height:8px;border-radius:50%;background:#A9B3AC;flex:none}
 .sync[data-state=ok] .sync-state::before{background:#3E8E5E}
-.sync[data-state=dirty] .sync-state{color:var(--berry);font-weight:600}
-.sync[data-state=dirty] .sync-state::before{background:var(--berry)}
+.sync[data-state=busy] .sync-state::before,.sync[data-state=warn] .sync-state::before{background:var(--gold)}
+.sync[data-state=error] .sync-state{color:var(--berry);font-weight:600}
+.sync[data-state=error] .sync-state::before{background:var(--berry)}
+.sync[data-state=busy] #syncBtn svg.i{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .sync .short{display:none}
 .sync .btn{border-radius:999px;min-height:34px;padding:7px 13px;font-size:13px}
-.savebar,.fab,.tabbar{display:none}
+.fab,.tabbar{display:none}
 
 /* ---------- Bausteine ---------- */
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px 24px;margin-bottom:18px}
@@ -94,7 +97,7 @@ main{padding:0 clamp(18px,4vw,48px) 56px;max-width:1260px;width:100%}
 select.field{appearance:none;-webkit-appearance:none;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2366756B' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center}
 .lbl{display:grid;gap:6px;font-size:13px;font-weight:650;color:var(--muted);align-content:start}
 .lbl small{font-weight:500}
-.notice{background:var(--nog-soft);border:1px solid #F0DE9C;color:#634C12;border-radius:12px;padding:12px 14px;font-size:13.5px;margin:14px 0}
+.notice{background:var(--nog-soft);border:1px solid #EBDDB5;color:#5E4A1A;border-radius:12px;padding:12px 14px;font-size:13.5px;margin:14px 0}
 .footnote{font-size:12.5px;color:var(--muted);margin:12px 2px 0}
 .empty{padding:26px 12px;text-align:center;color:var(--muted)}
 .empty p{margin:0 0 12px}
@@ -114,6 +117,17 @@ select.field{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
 .chip:hover{border-color:var(--fir);color:var(--fir)}
 .chip.on{background:var(--fir);border-color:var(--fir);color:#FBF6EA}
 .stepper{display:flex;align-items:center;gap:6px}
+.suggest{display:grid;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 10px 24px -16px rgba(31,61,46,.5)}
+.suggest button{display:grid;text-align:left;border:0;border-top:1px solid var(--line2);background:none;padding:9px 12px;color:var(--ink);font-weight:500}
+.suggest button:first-child{border-top:0}
+.suggest button:hover,.suggest button:focus-visible{background:var(--cream)}
+.suggest b{font-weight:650;font-size:15px}
+.suggest small{color:var(--muted);font-size:12.5px;font-weight:500}
+.last-hint{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--fir-soft);color:var(--fir);border-radius:12px;padding:8px 8px 8px 12px;font-size:13.5px;font-weight:500}
+.last-hint b{font-weight:700}
+.stock-hint{font-size:13px;font-weight:500;color:var(--muted);margin-top:-6px}
+.stock-hint.warn{display:flex;gap:8px;align-items:center;margin-top:-4px;background:var(--berry-soft);color:var(--berry);padding:9px 12px;border-radius:10px;font-weight:650}
+.stock-hint.warn svg.i{width:18px;height:18px}
 .stepper .field{text-align:center;font-weight:650}
 .stepper .icon-btn{background:var(--fir-soft);color:var(--fir);font-size:22px;font-weight:600;width:44px;height:44px}
 .stepper .icon-btn:hover{background:var(--fir-soft2)}
@@ -131,10 +145,10 @@ select.field{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
 .b-lab span{font-size:12.5px;color:#BCCABF}
 .shelf-empty{max-width:280px;color:#D3DDD5}
 .shelf-empty p{margin:0 0 12px}
-.hero-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;padding:0 0 4px 36px;border-left:1px solid rgba(255,255,255,.12);max-width:600px}
-.stat .v{font:400 clamp(23px,2.4vw,32px)/1.1 var(--display);color:#FBF6EA;white-space:nowrap}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 30px;padding:0 0 4px 36px;border-left:1px solid rgba(255,255,255,.12);max-width:720px}
+.stat .v{font:400 clamp(22px,1.9vw,29px)/1.1 var(--display);color:#FBF6EA;white-space:nowrap}
 .stat .l{font-size:13px;color:#B9C8BD;margin-top:3px}
-.stat.open .v{color:var(--nog)}
+.stat.cash .v{color:var(--nog)}
 .quick{display:grid;grid-template-columns:repeat(3,max-content);gap:10px;margin-bottom:18px}
 .recent{display:grid}
 .r-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;border-top:1px solid var(--line2);background:none;padding:11px 2px;text-align:left;width:100%}
@@ -168,7 +182,12 @@ select.field{appearance:none;-webkit-appearance:none;padding-right:34px;backgrou
 .o-meta{color:var(--muted);font-size:13.5px}
 .o-note::before{content:'– '}
 .o-dates{font-size:12.5px;color:var(--muted);line-height:1.45;display:grid}
-.o-sum{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.o-sum{display:grid;justify-items:end;gap:3px;text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.pay{display:inline-flex;align-items:center;gap:3px;border:1px solid transparent;border-radius:999px;padding:1px 8px 1px 7px;font:700 11.5px/1.5 var(--sans);white-space:nowrap}
+.pay svg.i{width:12px;height:12px;stroke-width:3}
+.pay.yes{background:#E3EFE6;color:#2E6A45}
+.pay.no{background:transparent;color:var(--berry);border:1px dashed rgba(162,59,59,.5)}
+.pay:hover{filter:brightness(.96)}
 .order.done .o-name{color:#4E5E54}
 .order .o-edit{width:36px;height:36px}
 .order .o-edit svg.i{width:18px;height:18px}
@@ -275,9 +294,9 @@ code{background:var(--line2);padding:1px 5px;border-radius:5px;font-size:.92em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- Tablet ---------- */
-@media (max-width:1100px){
+@media (max-width:1200px){
   .hero{grid-template-columns:1fr;gap:26px}
-  .hero-stats{grid-template-columns:repeat(4,minmax(0,1fr));border-left:0;padding-left:0;max-width:none;border-top:1px solid rgba(255,255,255,.12);padding-top:20px}
+  .hero-stats{grid-template-columns:repeat(3,minmax(0,1fr));border-left:0;padding-left:0;max-width:none;border-top:1px solid rgba(255,255,255,.12);padding-top:20px}
   .grid2{grid-template-columns:1fr}
   .order{grid-template-columns:44px minmax(0,1fr) 140px 100px 40px}
 }
@@ -309,17 +328,15 @@ code{background:var(--line2);padding:1px 5px;border-radius:5px;font-size:.92em}
   .tabbar button.active{color:var(--fir)}
   .tabbar button.active .ti{background:var(--nog)}
 
-  body.dirty.connected .savebar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(var(--tabbar-h) + 8px + env(safe-area-inset-bottom));z-index:29;background:var(--fir);color:#F4EEDD;border-radius:14px;padding:7px 7px 7px 14px;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;box-shadow:0 12px 28px -12px rgba(18,33,25,.6)}
   body[data-page=orders] .fab{display:grid;place-items:center;position:fixed;right:14px;bottom:calc(var(--tabbar-h) + 14px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:18px;border:0;background:var(--nog);color:var(--fir);box-shadow:0 12px 26px -10px rgba(31,61,46,.6);z-index:28}
   body[data-page=orders] .fab svg.i{width:26px;height:26px;stroke-width:2.2}
-  body.dirty.connected[data-page=orders] .fab{bottom:calc(var(--tabbar-h) + 74px + env(safe-area-inset-bottom))}
   .toast{bottom:calc(var(--tabbar-h) + 14px + env(safe-area-inset-bottom))}
-  body.dirty.connected .toast{bottom:calc(var(--tabbar-h) + 74px + env(safe-area-inset-bottom))}
+  body[data-page=orders] .toast{bottom:calc(var(--tabbar-h) + 86px + env(safe-area-inset-bottom))}
 
   .hero{border-radius:22px;padding:22px 18px 20px;gap:22px}
   .shelf{justify-content:center;column-gap:22px}
   .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;padding-top:18px}
-  .stat .v{font-size:24px}
+  .stat .v{font-size:23px}
   .quick{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
   .quick .btn{flex-direction:column;gap:5px;padding:12px 6px;min-height:68px;font-size:13px;border-radius:14px;white-space:normal;text-align:center}
   .quick .btn svg.i{width:22px;height:22px}
@@ -378,8 +395,7 @@ code{background:var(--line2);padding:1px 5px;border-radius:5px;font-size:.92em}
       <div class="sync" id="sync" data-state="off">
         <span class="sync-state" role="status" aria-live="polite"><span class="long" id="syncLong">Nicht mit Dropbox verbunden</span><span class="short" id="syncShort">Nur lokal</span></span>
         <button class="btn soft" type="button" id="connectBtn" onclick="go('settings')">Dropbox verbinden</button>
-        <button class="btn soft" type="button" id="loadBtn" onclick="loadDropbox()" title="Aktuellen Stand aus Dropbox laden"></button>
-        <button class="btn" type="button" id="uploadBtn" onclick="uploadDropbox()" title="Änderungen in Dropbox speichern"></button>
+        <button class="btn soft" type="button" id="syncBtn" onclick="syncNow({reason:'manual'})" title="Jetzt mit Dropbox abgleichen"></button>
       </div>
     </header>
     <main>
@@ -393,7 +409,6 @@ code{background:var(--line2);padding:1px 5px;border-radius:5px;font-size:.92em}
   </div>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Seiten"></nav>
-<div class="savebar"><span>Änderungen noch nicht in Dropbox</span><button class="btn nog small" type="button" onclick="uploadDropbox()">Speichern</button></div>
 <button class="fab" type="button" id="fab" onclick="openOrder()" aria-label="Neuen Eintrag hinzufügen"></button>
 <div id="modalRoot"></div>
 <div id="toast" class="toast" role="status" aria-live="polite" onclick="this.classList.remove('show')"></div>
@@ -416,10 +431,10 @@ const keyKey='likoer_dropbox_app_key';
 let tokenData=parseJSON(LS.get(tokenKey)||SS.get(tokenKey));
 let year=new Date().getFullYear(),page='dashboard',recipeLitres=5;
 const SIZES=[.25,.5,1];
-const orderView={q:'',status:'all',type:'all',size:'all',sort:'newest',panel:false};
+const orderView={q:'',status:'all',type:'all',size:'all',pay:'all',sort:'newest',panel:false};
 const recipeDone=new Set();
 let heroAnimated=false;
-function save(){LS.set('likoer_db',JSON.stringify(db));dirty=true;LS.set('likoer_dirty','1');updateCloudUI();}
+function save(){changeSeq++;dirty=true;persistLocal();updateCloudUI();scheduleSync();}
 
 /* ================= Hilfsfunktionen ================= */
 const eur=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(Number(n)||0);
@@ -458,23 +473,25 @@ const ICONS={
  gift:'<rect x="4" y="9" width="16" height="11" rx="1.2"/><path d="M3 9h18M12 9v11"/><path d="M12 9c-2.8 0-4.5-1-4.5-2.5S9 4 10.2 4.7 12 9 12 9zm0 0c2.8 0 4.5-1 4.5-2.5S15 4 13.8 4.7 12 9 12 9z"/>',
  bottle:'<path d="M10 2.5h4v4.2l1.6 2.6V20a1 1 0 0 1-1 1H9.4a1 1 0 0 1-1-1V9.3L10 6.7z"/><path d="M8.4 13h7.2"/>',
  adjust:'<path d="M7 4v6M4 7h6M14.5 17h5.5"/><path d="M18 4 6 20"/>',
- reset:'<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>'
+ reset:'<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>',
+ sync:'<path d="M19.5 10.5A7.7 7.7 0 0 0 6 6.6L4.5 8"/><path d="M4.5 4v4h4"/><path d="M4.5 13.5A7.7 7.7 0 0 0 18 17.4l1.5-1.4"/><path d="M19.5 20v-4h-4"/>',
+ alert:'<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.3M12 17h.01"/>'
 };
 const ic=(name,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]||''}</svg>`;
-const LOGO='<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#F2C94C"/><path d="M13.5 11h17l-2.1 11.4A6.5 6.5 0 0 1 22 27.6a6.5 6.5 0 0 1-6.4-5.2z" fill="#FFFDF8"/><path d="M14.9 15.5h14.2l-1.5 6.6A5.7 5.7 0 0 1 22 26.6a5.7 5.7 0 0 1-5.6-4.5z" fill="#F7D877"/><path d="M14.9 15.5h14.2" stroke="#FFF6D6" stroke-width="1.4"/><path d="M22 27.6v6.6M17.5 34.6h9" stroke="#1F3D2E" stroke-width="2" stroke-linecap="round"/><path d="M13.5 11h17l-2.1 11.4A6.5 6.5 0 0 1 22 27.6a6.5 6.5 0 0 1-6.4-5.2z" fill="none" stroke="#1F3D2E" stroke-width="1.8" stroke-linejoin="round"/><path d="M33 7.5l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" fill="#1F3D2E"/></svg>';
+const LOGO='<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#E8CD88"/><path d="M13.5 11h17l-2.1 11.4A6.5 6.5 0 0 1 22 27.6a6.5 6.5 0 0 1-6.4-5.2z" fill="#FFFDF8"/><path d="M14.9 15.5h14.2l-1.5 6.6A5.7 5.7 0 0 1 22 26.6a5.7 5.7 0 0 1-5.6-4.5z" fill="#F1DDA2"/><path d="M14.9 15.5h14.2" stroke="#FFF6D6" stroke-width="1.4"/><path d="M22 27.6v6.6M17.5 34.6h9" stroke="#1F3D2E" stroke-width="2" stroke-linecap="round"/><path d="M13.5 11h17l-2.1 11.4A6.5 6.5 0 0 1 22 27.6a6.5 6.5 0 0 1-6.4-5.2z" fill="none" stroke="#1F3D2E" stroke-width="1.8" stroke-linejoin="round"/><path d="M33 7.5l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" fill="#1F3D2E"/></svg>';
 const BOTTLE='M24 4h12v4h-1v22c0 6 17 12 17 26v72a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8V56c0-14 17-20 17-26V8h-1z';
 let bottleSeq=0;
 function bottleSVG(level,size){const h=Number(size)>=1?118:Number(size)>=.5?94:72,w=Math.round(h*60/140),id='bt'+(++bottleSeq),lv=Math.max(0,Math.min(1,Number(level)||0)),y=(136-96*lv).toFixed(1);
- return `<svg viewBox="0 0 60 140" width="${w}" height="${h}" aria-hidden="true"><defs><clipPath id="${id}"><path d="${BOTTLE}"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8DD82"/><stop offset="1" stop-color="#E4B233"/></linearGradient></defs><path d="${BOTTLE}" fill="currentColor" fill-opacity=".07"/>${lv>0?`<g clip-path="url(#${id})"><g class="liquid"><rect x="0" y="${y}" width="60" height="${(140-y).toFixed(1)}" fill="url(#${id}g)"/><rect x="0" y="${y}" width="60" height="2.6" fill="#FFF4C8" opacity=".9"/></g></g>`:''}<path d="${BOTTLE}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><rect x="22" y="1" width="16" height="10" rx="2.2" fill="#B8893B"/><path d="M14 64v40" stroke="currentColor" stroke-opacity=".28" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
+ return `<svg viewBox="0 0 60 140" width="${w}" height="${h}" aria-hidden="true"><defs><clipPath id="${id}"><path d="${BOTTLE}"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2E1AE"/><stop offset="1" stop-color="#DABB6A"/></linearGradient></defs><path d="${BOTTLE}" fill="currentColor" fill-opacity=".07"/>${lv>0?`<g clip-path="url(#${id})"><g class="liquid"><rect x="0" y="${y}" width="60" height="${(140-y).toFixed(1)}" fill="url(#${id}g)"/><rect x="0" y="${y}" width="60" height="2.6" fill="#FBF2D6" opacity=".9"/></g></g>`:''}<path d="${BOTTLE}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><rect x="22" y="1" width="16" height="10" rx="2.2" fill="#B8893B"/><path d="M14 64v40" stroke="currentColor" stroke-opacity=".28" stroke-width="2.4" stroke-linecap="round"/></svg>`;}
 
 /* ================= Berechnungen ================= */
 const rows=(y=year)=>db.orders.filter(o=>Number(o.year)===Number(y));
 function stats(y=year){const a=rows(y),sales=a.filter(x=>x.type==='Verkauf'),gifts=a.filter(x=>x.type==='Geschenk');
- return {a,sales,gifts,revenue:sum(sales,x=>x.qty*x.unitPrice),deliveredRevenue:sum(sales.filter(x=>x.delivered),x=>x.qty*x.unitPrice),openRevenue:sum(sales.filter(x=>!x.delivered),x=>x.qty*x.unitPrice),litres:sum(a,x=>x.qty*x.size),salesLitres:sum(sales,x=>x.qty*x.size),salesBottles:sum(sales,x=>x.qty),giftBottles:sum(gifts,x=>x.qty),open:a.filter(x=>!x.delivered).length};}
+ return {a,sales,gifts,revenue:sum(sales,x=>x.qty*x.unitPrice),paidRevenue:sum(sales.filter(x=>x.paid),x=>x.qty*x.unitPrice),unpaidRevenue:sum(sales.filter(x=>!x.paid),x=>x.qty*x.unitPrice),deliveredRevenue:sum(sales.filter(x=>x.delivered),x=>x.qty*x.unitPrice),openRevenue:sum(sales.filter(x=>!x.delivered),x=>x.qty*x.unitPrice),litres:sum(a,x=>x.qty*x.size),salesLitres:sum(sales,x=>x.qty*x.size),salesBottles:sum(sales,x=>x.qty),giftBottles:sum(gifts,x=>x.qty),open:a.filter(x=>!x.delivered).length};}
 function inventory(y=year){const c=db.costs[String(y)]||{},bottles=c.bottles||[],r=rows(y);
  return bottles.map(b=>{const a=r.filter(x=>Number(x.size)===Number(b.size)),reserved=sum(a.filter(x=>!x.delivered),x=>x.qty),delivered=sum(a.filter(x=>x.delivered),x=>x.qty),adjustments=(db.stockAdjustments||[]).filter(x=>Number(x.year)===Number(y)&&Number(x.size)===Number(b.size)).reduce((s,x)=>s+Number(x.delta),0),stocked=Number(b.count||0)+adjustments,onHand=stocked-delivered;return {...b,reserved,delivered,adjustments,stocked,onHand,available:onHand-reserved};});}
 function defaultPrice(size,y=year){const c=db.costs[String(y)];return Number(c?.planning?.packaging?.find(b=>Number(b.size)===Number(size))?.salePrice??c?.bottles?.find(b=>Number(b.size)===Number(size))?.salePrice??(Number(size)===1?20:Number(size)===.5?12:8))||0;}
-function ensureBottles(y=year){const k=String(y);const c=db.costs[k]||(db.costs[k]={plannedLitres:0,ingredients:[],bottles:[]});if(!Array.isArray(c.bottles)||!c.bottles.length)c.bottles=SIZES.map(size=>({size,count:0,purchaseCost:0,salePrice:defaultPrice(size,y)}));return c;}
+function ensureBottles(y=year){const k=String(y);const c=db.costs[k]||(db.costs[k]={plannedLitres:0,ingredients:[],bottles:[]});if(!Array.isArray(c.bottles)||!c.bottles.length){c.bottles=SIZES.map(size=>({size,count:0,purchaseCost:0,salePrice:defaultPrice(size,y)}));c.updatedAt=Date.now();}return c;}
 const yearSizes=()=>{const b=db.costs[String(year)]?.bottles;return b&&b.length?b.map(x=>Number(x.size)):SIZES;};
 
 /* ================= Navigation ================= */
@@ -485,18 +502,17 @@ function buildChrome(){
  document.getElementById('tabbar').innerHTML=NAV.filter(n=>n[3]).map(([p,i,,s])=>`<button type="button" data-go="${p}" onclick="go('${p}')"><span class="ti">${ic(i)}</span>${s}</button>`).join('')+`<button type="button" data-go="more" onclick="openMore()"><span class="ti">${ic('more')}</span>Mehr</button>`;
  document.getElementById('brandLogo').innerHTML=LOGO;document.getElementById('mLogo').innerHTML=LOGO;
  document.getElementById('sideExport').innerHTML=ic('table')+'Als Excel exportieren';
- document.getElementById('loadBtn').innerHTML=ic('load')+'<span>Laden</span>';
- document.getElementById('uploadBtn').innerHTML=ic('upload')+'<span class="long">In Dropbox speichern</span><span class="short">Speichern</span>';
+ document.getElementById('syncBtn').innerHTML=ic('sync')+'<span>Abgleichen</span>';
  document.getElementById('fab').innerHTML=ic('plus');
 }
 function go(p){closeModal();hideToast();page=p;document.body.dataset.page=p;
  document.querySelectorAll('.page').forEach(x=>x.hidden=x.id!==p);
  document.querySelectorAll('[data-go]').forEach(x=>{const on=x.dataset.go===p||(x.dataset.go==='more'&&(p==='costs'||p==='settings'));x.classList.toggle('active',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});
  document.getElementById('pageTitle').textContent=PAGES[p][0];document.getElementById('pageSub').textContent=PAGES[p][1];
- document.title=PAGES[p][0]+' – Eierlikör';render();window.scrollTo(0,0);}
+ document.title=PAGES[p][0]+' – Eierlikör';pendingRender=false;render();window.scrollTo(0,0);}
 document.getElementById('yearSelect').onchange=e=>{year=+e.target.value;render();};
 function refreshYears(){const el=document.getElementById('yearSelect');const years=Object.keys(db.costs||{}).map(Number).sort((a,b)=>b-a);el.innerHTML=years.map(y=>`<option value="${y}">${y}</option>`).join('');if(!years.includes(year))year=years[0]||new Date().getFullYear();el.value=year;}
-function addYear(){const available=Object.keys(db.costs||{}).map(Number);const next=Math.max(new Date().getFullYear()-1,...available)+1;if(db.costs[String(next)])return;const previous=db.costs[String(next-1)]||db.costs[String(Math.max(...available))]||{ingredients:[],bottles:[]};if(!confirm(`Neues Jahr ${next} anlegen?\n\nFlaschengrößen, Einkaufspreise und Zutaten werden als Vorlage übernommen. Bestellungen und Ausgangsbestände starten leer.`))return;db.costs[String(next)]={plannedLitres:0,ingredients:(previous.ingredients||[]).map(x=>({...x})),bottles:(previous.bottles||[]).map(b=>({...b,count:0}))};save();year=next;refreshYears();go('dashboard');toast(`Jahr ${next} angelegt`,'ok');}
+function addYear(){const available=Object.keys(db.costs||{}).map(Number);const next=Math.max(new Date().getFullYear()-1,...available)+1;if(db.costs[String(next)])return;const previous=db.costs[String(next-1)]||db.costs[String(Math.max(...available))]||{ingredients:[],bottles:[]};if(!confirm(`Neues Jahr ${next} anlegen?\n\nFlaschengrößen, Einkaufspreise und Zutaten werden als Vorlage übernommen. Bestellungen und Ausgangsbestände starten leer.`))return;db.costs[String(next)]={updatedAt:Date.now(),plannedLitres:0,ingredients:(previous.ingredients||[]).map(x=>({...x})),bottles:(previous.bottles||[]).map(b=>({...b,count:0}))};save();year=next;refreshYears();go('dashboard');toast(`Jahr ${next} angelegt`,'ok');}
 function render(){({dashboard:renderDashboard,orders:renderOrders,stock:renderStock,recipe:renderRecipe,costs:renderCosts,settings:renderSettings})[page]();}
 function openMore(){openModal(`<h2>Mehr</h2><div class="menu-list">
 <button type="button" onclick="go('costs')">${ic('calc')}<span><b>Kalkulation</b><small>Einkaufskosten und Verkaufspreise</small></span></button>
@@ -506,7 +522,7 @@ function openMore(){openModal(`<h2>Mehr</h2><div class="menu-list">
 
 /* ================= Dialoge & Hinweise ================= */
 function openModal(html){hideToast();document.getElementById('modalRoot').innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div></div>`;document.body.classList.add('modal-open');}
-function closeModal(){document.getElementById('modalRoot').innerHTML='';document.body.classList.remove('modal-open');}
+function closeModal(){const was=document.body.classList.contains('modal-open');document.getElementById('modalRoot').innerHTML='';document.body.classList.remove('modal-open');if(was&&pendingRender&&page!=='costs'){pendingRender=false;render();}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('modalRoot').innerHTML)closeModal();});
 let toastTimer=null;
 function toast(msg,kind='info'){const el=document.getElementById('toast');el.textContent=msg;el.className='toast show '+kind;clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,kind==='ok'?2600:kind==='error'?10000:4200);}
@@ -522,10 +538,12 @@ function renderDashboard(){const s=stats(),inv=inventory(),open=s.a.filter(o=>!o
  document.getElementById('dashboard').innerHTML=`
 <section class="hero${animate?' anim':''}" aria-label="Saison ${year}">${shelf}
  <div class="hero-stats">
+  <div class="stat cash"><div class="v">${eur(s.paidRevenue)}</div><div class="l">Kassenstand (bezahlt)</div></div>
   <div class="stat"><div class="v">${eur(s.revenue)}</div><div class="l">Umsatz ${year}</div></div>
+  <div class="stat"><div class="v">${eur(s.unpaidRevenue)}</div><div class="l">noch nicht bezahlt</div></div>
   <div class="stat"><div class="v">${fmt(s.salesLitres)} Liter</div><div class="l">verkauft in ${s.sales.length} ${s.sales.length===1?'Verkauf':'Verkäufen'}</div></div>
   <div class="stat"><div class="v">${fmt(s.giftBottles)}</div><div class="l">Flaschen verschenkt</div></div>
-  <div class="stat open"><div class="v">${s.open}</div><div class="l">${s.open===1?'Eintrag':'Einträge'} noch abzugeben</div></div>
+  <div class="stat"><div class="v">${s.open}</div><div class="l">${s.open===1?'Eintrag':'Einträge'} noch abzugeben</div></div>
  </div>
 </section>
 <div class="quick">
@@ -549,14 +567,14 @@ function orderRow(o){const sale=o.type==='Verkauf';const dates=[o.date?`Bestellt
 <button class="tick" type="button" data-id="${id}" onclick="toggleDelivered(this.dataset.id)" aria-pressed="${!!o.delivered}" aria-label="${name} als ${o.delivered?'offen':'abgegeben'} markieren" title="${o.delivered?'Abgegeben – zum Zurücksetzen tippen':'Als abgegeben markieren'}">${ic('check')}</button>
 <div class="o-main" data-id="${id}" onclick="editOrder(this.dataset.id)"><div class="o-name"><span>${name}</span>${sale?'':'<span class="pill gift">Geschenk</span>'}</div><div class="o-meta">${fmt(o.qty)} × ${bottleLabel(o.size)}${o.note?` <span class="o-note">${esc(o.note)}</span>`:''}</div></div>
 <div class="o-dates">${dates.length?dates.map(d=>`<span>${d}</span>`).join(''):'<span>ohne Datum</span>'}</div>
-<div class="o-sum">${sale?eur(o.qty*o.unitPrice):'<span class="muted">–</span>'}</div>
+<div class="o-sum">${sale?`<span>${eur(o.qty*o.unitPrice)}</span><button class="pay ${o.paid?'yes':'no'}" type="button" data-id="${id}" onclick="togglePaid(this.dataset.id)" aria-pressed="${!!o.paid}" aria-label="${name}: ${o.paid?'bezahlt, zum Zurücksetzen tippen':'noch nicht bezahlt, als bezahlt markieren'}" title="${o.paid?'Bezahlt – zum Zurücksetzen tippen':'Als bezahlt markieren'}">${o.paid?ic('check')+'bezahlt':'unbezahlt'}</button>`:'<span class="muted">–</span>'}</div>
 <button class="icon-btn o-edit" type="button" data-id="${id}" onclick="editOrder(this.dataset.id)" aria-label="${name} bearbeiten">${ic('edit')}</button></article>`;}
 function setOrderView(k,v){orderView[k]=v;renderOrders();}
-function resetOrderView(){Object.assign(orderView,{q:'',status:'all',type:'all',size:'all',sort:'newest'});renderOrders();}
+function resetOrderView(){Object.assign(orderView,{q:'',status:'all',type:'all',size:'all',pay:'all',sort:'newest'});renderOrders();}
 function renderOrders(){const v=orderView;
  const chips=(key,opts)=>opts.map(([val,l])=>`<button type="button" class="chip${String(v[key])===val?' on':''}" onclick="setOrderView('${key}','${val}')">${l}</button>`).join('');
  const sorts=[['newest','Bestelldatum: neueste zuerst'],['oldest','Bestelldatum: älteste zuerst'],['deliveryNewest','Abgabedatum: neueste zuerst'],['deliveryOldest','Abgabedatum: älteste zuerst'],['name','Name: A bis Z'],['type','Art: Verkauf, dann Geschenk'],['sizeAsc','Größe: kleinste zuerst'],['sizeDesc','Größe: größte zuerst'],['status','Status: offene zuerst']];
- const active=[v.type,v.size].filter(x=>x!=='all').length+(v.sort!=='newest'?1:0);
+ const active=[v.type,v.size,v.pay].filter(x=>x!=='all').length+(v.sort!=='newest'?1:0);
  document.getElementById('orders').innerHTML=`<div class="panel"><div class="panel-head"><h2>Einträge ${year}</h2><button class="btn nog desk-only" type="button" onclick="openOrder()">${ic('plus')}Neuer Eintrag</button></div>
 <div class="o-controls">
  <label class="searchbox">${ic('search')}<span class="sr">Suchen</span><input id="oq" class="field" type="search" placeholder="Name oder Bemerkung suchen" value="${esc(v.q)}" autocomplete="off"></label>
@@ -565,6 +583,7 @@ function renderOrders(){const v=orderView;
 </div>
 <div class="o-filters"${v.panel?'':' hidden'}>
  <div class="fgroup"><span>Art</span><div class="chips">${chips('type',[['all','Alle'],['Verkauf','Verkäufe'],['Geschenk','Geschenke']])}</div></div>
+ <div class="fgroup"><span>Zahlung</span><div class="chips">${chips('pay',[['all','Alle'],['paid','Bezahlt'],['unpaid','Nicht bezahlt']])}</div></div>
  <div class="fgroup"><span>Größe</span><div class="chips">${chips('size',[['all','Alle'],['0.25','250 ml'],['0.5','500 ml'],['1','1 Liter']])}</div></div>
  <label class="fgroup"><span>Sortierung</span><select id="osort" class="field">${sorts.map(([k,l])=>`<option value="${k}"${v.sort===k?' selected':''}>${l}</option>`).join('')}</select></label>
  <button class="btn ghost small" type="button" onclick="resetOrderView()">${ic('reset')}Zurücksetzen</button>
@@ -576,26 +595,29 @@ function renderOrders(){const v=orderView;
  document.getElementById('osort').addEventListener('change',e=>{v.sort=e.target.value;renderOrders();});
  fillOrders();}
 function fillOrders(){const v=orderView,q=v.q.trim().toLocaleLowerCase('de');
- const list=rows().filter(o=>(v.type==='all'||o.type===v.type)&&(v.size==='all'||Number(o.size)===Number(v.size))&&(v.status==='all'||(v.status==='done'?!!o.delivered:!o.delivered))&&(`${o.name||''} ${o.note||''}`.toLocaleLowerCase('de').includes(q)));
+ const list=rows().filter(o=>(v.type==='all'||o.type===v.type)&&(v.size==='all'||Number(o.size)===Number(v.size))&&(v.status==='all'||(v.status==='done'?!!o.delivered:!o.delivered))&&(v.pay==='all'||(o.type==='Verkauf'&&(v.pay==='paid'?!!o.paid:!o.paid)))&&(`${o.name||''} ${o.note||''}`.toLocaleLowerCase('de').includes(q)));
  const byDate=(a,b,asc)=>{const ad=String(a||''),bd=String(b||'');if(!ad&&!bd)return 0;if(!ad)return 1;if(!bd)return -1;return asc?ad.localeCompare(bd):bd.localeCompare(ad)};
  list.sort((a,b)=>{let r=0;switch(v.sort){case 'oldest':r=byDate(a.date,b.date,true);break;case 'deliveryNewest':r=byDate(a.deliveredDate,b.deliveredDate,false);break;case 'deliveryOldest':r=byDate(a.deliveredDate,b.deliveredDate,true);break;case 'name':r=0;break;case 'type':r=String(a.type).localeCompare(String(b.type),'de')*-1;break;case 'sizeAsc':r=Number(a.size)-Number(b.size);break;case 'sizeDesc':r=Number(b.size)-Number(a.size);break;case 'status':r=Number(!!a.delivered)-Number(!!b.delivered);break;default:r=byDate(a.date,b.date,false);}return r||String(a.name||'').localeCompare(String(b.name||''),'de')});
- const all=rows().length,openN=list.filter(o=>!o.delivered).length,rev=sum(list.filter(o=>o.type==='Verkauf'),o=>o.qty*o.unitPrice);
- document.getElementById('osum').textContent=list.length?`${list.length} ${list.length===1?'Eintrag':'Einträge'}, davon ${openN} offen. Umsatz der Auswahl: ${eur(rev)}`:'';
+ const all=rows().length,openN=list.filter(o=>!o.delivered).length,rev=sum(list.filter(o=>o.type==='Verkauf'),o=>o.qty*o.unitPrice),paidRev=sum(list.filter(o=>o.type==='Verkauf'&&o.paid),o=>o.qty*o.unitPrice);
+ document.getElementById('osum').textContent=list.length?`${list.length} ${list.length===1?'Eintrag':'Einträge'}, davon ${openN} offen. Umsatz der Auswahl: ${eur(rev)}, davon bezahlt: ${eur(paidRev)}`:'';
  document.getElementById('olist').innerHTML=list.length?list.map(orderRow).join(''):all?`<div class="empty"><p>Keine passenden Einträge.</p><button class="btn ghost small" type="button" onclick="resetOrderView()">Filter zurücksetzen</button></div>`:`<div class="empty"><p>Noch keine Einträge für ${year}.</p><button class="btn" type="button" onclick="openOrder()">${ic('plus')}Ersten Eintrag anlegen</button></div>`;}
 function afterOrderChange(){if(page==='orders')fillOrders();else render();}
-function toggleDelivered(id){const o=db.orders.find(x=>String(x.id)===String(id));if(!o)return;o.delivered=!o.delivered;if(o.delivered&&!o.deliveredDate)o.deliveredDate=localISODate();if(!o.delivered)o.deliveredDate='';save();afterOrderChange();toast(`${o.name||'Eintrag'}: ${o.delivered?'abgegeben':'wieder offen'}`,'ok');}
+function toggleDelivered(id){const o=db.orders.find(x=>String(x.id)===String(id));if(!o)return;o.delivered=!o.delivered;o.updatedAt=Date.now();if(o.delivered&&!o.deliveredDate)o.deliveredDate=localISODate();if(!o.delivered)o.deliveredDate='';save();afterOrderChange();toast(`${o.name||'Eintrag'}: ${o.delivered?'abgegeben':'wieder offen'}`,'ok');}
+function togglePaid(id){const o=db.orders.find(x=>String(x.id)===String(id));if(!o||o.type!=='Verkauf')return;o.paid=!o.paid;o.updatedAt=Date.now();o.paidDate=o.paid?localISODate():'';save();afterOrderChange();toast(`${o.name||'Eintrag'}: ${o.paid?'bezahlt':'nicht bezahlt'}`,'ok');}
 function editOrder(id){const o=db.orders.find(x=>String(x.id)===String(id));if(o)openOrder(o);}
 function openOrder(o=null,preset={}){const isEdit=!!o,type=o?.type||preset.type||'Verkauf',size=Number(o?.size??preset.size??.5),price=o?.unitPrice??defaultPrice(size),delivered=!!o?.delivered;
  const sizes=[...new Set([...SIZES,...yearSizes(),size])].sort((a,b)=>a-b);
  openModal(`<h2>${isEdit?'Eintrag bearbeiten':type==='Geschenk'?'Neues Geschenk':'Neuer Verkauf'}</h2>
 <div class="form">
  <div class="wide seg seg-full" role="radiogroup" aria-label="Art">${['Verkauf','Geschenk'].map(t=>`<label><input type="radio" name="fType" value="${t}"${t===type?' checked':''}><span>${t}</span></label>`).join('')}</div>
- <label class="lbl wide">Name / Empfänger<input id="fName" class="field" value="${esc(o?.name||'')}" autocomplete="off"></label>
+ <div class="lbl wide"><label for="fName">Name / Empfänger</label><input id="fName" class="field" value="${esc(o?.name||'')}" autocomplete="off" autocapitalize="words" enterkeyhint="next"><div class="suggest" id="fSuggest" hidden></div><div class="last-hint" id="fLast" hidden></div></div>
  <div class="lbl"><span>Menge (Flaschen)</span><div class="stepper"><button type="button" class="icon-btn" onclick="stepQty(-1)" aria-label="Eine Flasche weniger">−</button><input id="fQty" class="field" type="number" inputmode="numeric" min="1" step="1" value="${esc(o?.qty??1)}" aria-label="Menge"><button type="button" class="icon-btn" onclick="stepQty(1)" aria-label="Eine Flasche mehr">+</button></div></div>
  <div class="lbl"><span>Flaschengröße</span><div class="seg seg-full" role="radiogroup" aria-label="Flaschengröße">${sizes.map(s=>`<label><input type="radio" name="fSize" value="${s}"${s===size?' checked':''}><span>${s===1?'1 Liter':fmt(s*1000)+' ml'}</span></label>`).join('')}</div></div>
+ <div class="wide stock-hint" id="fStock" hidden></div>
  <label class="lbl price-row">Preis je Flasche (€)<input id="fPrice" class="field" type="number" inputmode="decimal" min="0" step="0.5" value="${esc(price)}"></label>
  <div class="lbl price-row"><span>Betrag</span><div class="total" id="fTotal"></div></div>
- <label class="switch wide">Abgegeben<input id="fDelivered" type="checkbox"${delivered?' checked':''}></label>
+ <label class="switch">Abgegeben<input id="fDelivered" type="checkbox"${delivered?' checked':''}></label>
+ <label class="switch price-row">Bezahlt<input id="fPaid" type="checkbox"${o?.paid?' checked':''}></label>
  <label class="lbl">Bestelldatum<input id="fDate" class="field" type="date" value="${esc(o?o.date||'':localISODate())}"></label>
  <label class="lbl" id="fDelivWrap">Abgabedatum <small class="desk-only">(Strg + . für heute)</small><input id="fDeliveredDate" class="field" type="date" value="${esc(o?.deliveredDate||'')}"></label>
  <label class="lbl wide">Bemerkung<input id="fNote" class="field" value="${esc(o?.note||'')}" autocomplete="off"></label>
@@ -603,14 +625,34 @@ function openOrder(o=null,preset={}){const isEdit=!!o,type=o?.type||preset.type|
 <div class="modal-actions">${isEdit?`<button class="btn danger del" type="button" data-id="${esc(o.id)}" onclick="deleteOrder(this.dataset.id)">${ic('trash')}Löschen</button>`:''}<button class="btn ghost" type="button" onclick="closeModal()">Abbrechen</button><button class="btn" type="button" data-id="${esc(o?.id??'')}" onclick="saveOrder(this.dataset.id)">${isEdit?'Änderungen übernehmen':'Eintrag hinzufügen'}</button></div>`);
  const priceEl=document.getElementById('fPrice');let priceTouched=false;
  const curType=()=>document.querySelector('input[name=fType]:checked').value,curSize=()=>Number(document.querySelector('input[name=fSize]:checked').value);
- const update=()=>{const sale=curType()==='Verkauf';document.querySelectorAll('.price-row').forEach(el=>el.hidden=!sale);document.getElementById('fTotal').textContent=eur((Number(document.getElementById('fQty').value)||0)*(Number(priceEl.value)||0));document.getElementById('fDelivWrap').hidden=!document.getElementById('fDelivered').checked;};
+ const update=()=>{const sale=curType()==='Verkauf';document.querySelectorAll('.price-row').forEach(el=>el.hidden=!sale);document.getElementById('fTotal').textContent=eur((Number(document.getElementById('fQty').value)||0)*(Number(priceEl.value)||0));document.getElementById('fDelivWrap').hidden=!document.getElementById('fDelivered').checked;updateStockHint();};
+ // Bestandswarnung: zeigt, wie viele Flaschen dieser Größe nach dem Eintrag noch frei sind.
+ const updateStockHint=()=>{const el=document.getElementById('fStock'),size=curSize(),y=o?.year??year,b=inventory(y).find(x=>Number(x.size)===size);if(!b){el.hidden=true;return;}
+  const label=size===1?'1 Liter':fmt(size*1000)+' ml',qty=Number(document.getElementById('fQty').value)||0,own=o&&Number(o.size)===size&&Number(o.year)===Number(y)?Number(o.qty)||0:0,free=b.available+own,after=free-qty;el.hidden=false;
+  if(b.stocked<=0&&!b.delivered&&!b.reserved){el.className='wide stock-hint';el.innerHTML=`Für ${label} ist noch kein Bestand erfasst.`;}
+  else if(after<0){el.className='wide stock-hint warn';el.innerHTML=ic('alert')+`<span>${free<=0?`Von ${label} ist keine Flasche mehr frei.`:`Von ${label} ${free===1?'ist nur noch 1 Flasche':`sind nur noch ${fmt(free)} Flaschen`} frei.`}</span>`;}
+  else{el.className='wide stock-hint';el.textContent=`Danach noch ${fmt(after)} × ${label} frei.`;}};
  document.querySelectorAll('input[name=fType]').forEach(el=>el.addEventListener('change',update));
  // Fehlerkorrektur: Beim Wechsel der Flaschengröße passt sich der Preis an – außer er wurde von Hand geändert.
  document.querySelectorAll('input[name=fSize]').forEach(el=>el.addEventListener('change',()=>{if(!priceTouched)priceEl.value=defaultPrice(curSize(),o?.year??year);update();}));
  priceEl.addEventListener('input',()=>{priceTouched=true;update();});
  document.getElementById('fQty').addEventListener('input',update);
  document.getElementById('fDelivered').addEventListener('change',e=>{const d=document.getElementById('fDeliveredDate');if(e.target.checked&&!d.value)d.value=localISODate();update();});
- update();if(!isEdit&&!isMobile())document.getElementById('fName').focus();}
+ update();if(!isEdit)wireNameSuggest(priceRef=>{priceTouched=priceRef;});if(!isEdit&&!isMobile())document.getElementById('fName').focus();}
+/* Namensvorschläge aus allen Jahren + „wie letztes Mal übernehmen“ */
+function customerIndex(){const m=new Map();db.orders.forEach((o,i)=>{const n=String(o.name||'').trim();if(!n)return;const k=n.toLocaleLowerCase('de'),sc=[Number(o.year)||0,String(o.date||''),i],cur=m.get(k);if(!cur||sc[0]>cur.sc[0]||(sc[0]===cur.sc[0]&&(sc[1]>cur.sc[1]||(sc[1]===cur.sc[1]&&sc[2]>cur.sc[2]))))m.set(k,{name:n,o,sc});});return m;}
+function lastLabel(o){return `${fmt(o.qty)} × ${bottleLabel(o.size)}${o.type==='Geschenk'?' (Geschenk)':''}`;}
+function lastWhen(o){return Number(o.year)===Number(year)?(o.date?dShort(o.date):String(o.year)):String(o.year);}
+function wireNameSuggest(setTouched){const input=document.getElementById('fName'),box=document.getElementById('fSuggest'),hint=document.getElementById('fLast'),idx=customerIndex();
+ const showHint=()=>{const c=idx.get(input.value.trim().toLocaleLowerCase('de'));if(!c){hint.hidden=true;return;}hint.hidden=false;hint.innerHTML=`<span>Letzte Bestellung (${esc(lastWhen(c.o))}): <b>${esc(lastLabel(c.o))}</b></span><button type="button" class="btn soft small">Übernehmen</button>`;hint.querySelector('button').onclick=()=>applyLast(c.o,setTouched);};
+ const showList=()=>{const q=input.value.trim().toLocaleLowerCase('de');if(!q){box.hidden=true;return;}const list=[...idx.entries()].filter(([k])=>k.includes(q)&&k!==q).sort((a,b)=>(b[0].startsWith(q)-a[0].startsWith(q))||(b[1].sc[0]-a[1].sc[0])||a[1].name.localeCompare(b[1].name,'de')).slice(0,5);
+  if(!list.length){box.hidden=true;return;}box.hidden=false;box.innerHTML=list.map(([k,c])=>`<button type="button" data-k="${esc(k)}"><b>${esc(c.name)}</b><small>zuletzt ${esc(lastWhen(c.o))}: ${esc(lastLabel(c.o))}</small></button>`).join('');
+  box.querySelectorAll('button').forEach(b=>{b.addEventListener('pointerdown',e=>e.preventDefault());b.onclick=()=>{const c=idx.get(b.dataset.k);input.value=c.name;box.hidden=true;showHint();};});};
+ input.addEventListener('input',()=>{showList();showHint();});input.addEventListener('blur',()=>setTimeout(()=>{box.hidden=true;},120));input.addEventListener('focus',showList);showHint();}
+function applyLast(o,setTouched){const t=document.querySelector(`input[name=fType][value="${o.type}"]`);if(t){t.checked=true;t.dispatchEvent(new Event('change'));}
+ const q=document.getElementById('fQty');q.value=Number(o.qty)||1;
+ const sz=[...document.querySelectorAll('input[name=fSize]')].find(r=>Number(r.value)===Number(o.size));if(sz){sz.checked=true;setTouched(false);sz.dispatchEvent(new Event('change'));}
+ q.dispatchEvent(new Event('input'));document.getElementById('fLast').hidden=true;toast('Letzte Bestellung übernommen','ok');}
 function stepQty(d){const el=document.getElementById('fQty');el.value=Math.max(1,Math.round((Number(el.value)||0)+d));el.dispatchEvent(new Event('input'));}
 function saveOrder(id){const old=id?db.orders.find(o=>String(o.id)===String(id)):null;
  const type=document.querySelector('input[name=fType]:checked').value,size=Number(document.querySelector('input[name=fSize]:checked').value),qty=Number(document.getElementById('fQty').value);
@@ -619,10 +661,11 @@ function saveOrder(id){const old=id?db.orders.find(o=>String(o.id)===String(id))
  if(type==='Verkauf'&&!(unitPrice>=0)){toast('Bitte einen gültigen Preis eingeben.','error');return;}
  const delivered=document.getElementById('fDelivered').checked;let deliveredDate=document.getElementById('fDeliveredDate').value;
  if(delivered&&!deliveredDate)deliveredDate=old?.deliveredDate||localISODate();if(!delivered)deliveredDate='';
- const obj={...(old||{}),id:old?.id??('new-'+Date.now()),year:old?.year??year,type,name:document.getElementById('fName').value.trim(),qty,size,date:document.getElementById('fDate').value,delivered,deliveredDate,note:document.getElementById('fNote').value.trim(),unitPrice,legacy:false};
+ const paid=type==='Verkauf'&&document.getElementById('fPaid').checked,paidDate=paid?((old?.paid&&old?.paidDate)||localISODate()):'';
+ const obj={...(old||{}),id:old?.id??('new-'+Date.now()),year:old?.year??year,updatedAt:Date.now(),type,paid,paidDate,name:document.getElementById('fName').value.trim(),qty,size,date:document.getElementById('fDate').value,delivered,deliveredDate,note:document.getElementById('fNote').value.trim(),unitPrice,legacy:false};
  if(old){db.orders[db.orders.indexOf(old)]=obj;}else db.orders.push(obj);
  save();closeModal();render();toast(old?'Änderungen übernommen':(type==='Geschenk'?'Geschenk eingetragen':'Verkauf eingetragen'),'ok');}
-function deleteOrder(id){const o=db.orders.find(x=>String(x.id)===String(id));if(!o)return;const message=`Eintrag wirklich löschen?\n\n${o.type}: ${o.name||'Ohne Namen'}\n${fmt(o.qty)} × ${bottleLabel(o.size)}\n\nDer Eintrag wird zunächst nur auf diesem Gerät gelöscht. Erst „In Dropbox speichern“ überträgt die Löschung.`;if(!confirm(message))return;db.orders=db.orders.filter(x=>String(x.id)!==String(id));save();closeModal();render();toast('Eintrag gelöscht','ok');}
+function deleteOrder(id){const o=db.orders.find(x=>String(x.id)===String(id));if(!o)return;const message=`Eintrag wirklich löschen?\n\n${o.type}: ${o.name||'Ohne Namen'}\n${fmt(o.qty)} × ${bottleLabel(o.size)}\n\nDie Löschung wird automatisch auch auf das andere Gerät übertragen.`;if(!confirm(message))return;tomb('orders',o.id);db.orders=db.orders.filter(x=>String(x.id)!==String(id));save();closeModal();render();toast('Eintrag gelöscht','ok');}
 document.addEventListener('keydown',event=>{
  if(!event.ctrlKey||event.altKey||event.metaKey||!(event.key==='.'||event.code==='Period'||event.code==='NumpadDecimal'))return;
  const field=document.activeElement;if(!(field instanceof HTMLInputElement)||field.type!=='date'||field.disabled||field.readOnly)return;
@@ -640,10 +683,10 @@ function stockCard(b){const lvl=b.stocked>0?Math.max(0,b.available)/b.stocked:0;
 function movementList(){const groups=new Map();for(const a of (db.stockAdjustments||[]).filter(x=>Number(x.year)===Number(year))){const key=a.batchId?'b:'+a.batchId:'a:'+(a.id??Math.random());if(!groups.has(key))groups.set(key,{key,type:a.batchId||a.type==='production'?'production':'correction',date:a.date||'',note:a.note||'',items:[]});groups.get(key).items.push(a);}return [...groups.values()].sort((a,b)=>String(b.date).localeCompare(String(a.date)));}
 function moveRow(m){const prod=m.type==='production';const items=m.items.map(a=>`<span class="nw">${prod?fmt(a.delta):signed(a.delta)} × ${bottleLabel(a.size)}</span>`).join(', ');
  return `<div class="move"><div class="mv-date">${m.date?dShort(m.date):'–'}</div><div class="mv-main"><b>${prod?'Produktion':'Korrektur'}</b>: <span>${items}</span>${m.note?`<small>${esc(m.note)}</small>`:''}</div><button class="icon-btn" type="button" data-key="${esc(m.key)}" onclick="deleteMove(this.dataset.key)" aria-label="${prod?'Produktion':'Korrektur'} löschen" title="Löschen">${ic('trash')}</button></div>`;}
-function deleteMove(key){const m=movementList().find(x=>x.key===key);if(!m)return;const label=m.type==='production'?'Produktion':'Korrektur';if(!confirm(`${label} vom ${m.date?dLong(m.date):'(ohne Datum)'} wirklich löschen?\n\nDer Lagerbestand wird entsprechend zurückgerechnet. Erst „In Dropbox speichern“ überträgt die Löschung.`))return;const items=new Set(m.items);db.stockAdjustments=(db.stockAdjustments||[]).filter(a=>!items.has(a));if(key.startsWith('b:'))db.productionBatches=(db.productionBatches||[]).filter(b=>String(b.id)!==key.slice(2));save();render();toast(label+' gelöscht','ok');}
+function deleteMove(key){const m=movementList().find(x=>x.key===key);if(!m)return;const label=m.type==='production'?'Produktion':'Korrektur';if(!confirm(`${label} vom ${m.date?dLong(m.date):'(ohne Datum)'} wirklich löschen?\n\nDer Lagerbestand wird entsprechend zurückgerechnet.`))return;const items=new Set(m.items);m.items.forEach(a=>tomb('stock',itemKey(a)));db.stockAdjustments=(db.stockAdjustments||[]).filter(a=>!items.has(a));if(key.startsWith('b:')){tomb('batches',key.slice(2));db.productionBatches=(db.productionBatches||[]).filter(b=>String(b.id)!==key.slice(2));}save();render();toast(label+' gelöscht','ok');}
 function openStartStock(){const c=db.costs[String(year)];const bottles=c?.bottles?.length?c.bottles:SIZES.map(size=>({size,count:0}));
  openModal(`<h2>Ausgangsbestände ${year}</h2><p class="muted">Flaschen, die zu Beginn der Saison schon gefüllt im Lager standen. Neu abgefüllte Flaschen tragt ihr besser über „Produktion erfassen“ ein.</p><div class="form pairs">${bottles.map(b=>`<label class="lbl">${bottleLabel(b.size)}<input class="field startQty" data-size="${b.size}" type="number" inputmode="numeric" min="0" step="1" value="${Number(b.count)||0}"></label>`).join('')}</div><div class="modal-actions"><button class="btn ghost" type="button" onclick="closeModal()">Abbrechen</button><button class="btn" type="button" onclick="saveStartStock()">Bestände übernehmen</button></div>`);}
-function saveStartStock(){const entries=[...document.querySelectorAll('.startQty')].map(e=>({size:Number(e.dataset.size),count:Number(e.value)}));if(entries.some(e=>!Number.isInteger(e.count)||e.count<0)){toast('Bitte ganze, nicht negative Zahlen eingeben.','error');return;}const c=ensureBottles(year);for(const e of entries){const b=c.bottles.find(x=>Number(x.size)===e.size);if(b)b.count=e.count;}save();closeModal();render();toast('Ausgangsbestände übernommen','ok');}
+function saveStartStock(){const entries=[...document.querySelectorAll('.startQty')].map(e=>({size:Number(e.dataset.size),count:Number(e.value)}));if(entries.some(e=>!Number.isInteger(e.count)||e.count<0)){toast('Bitte ganze, nicht negative Zahlen eingeben.','error');return;}const c=ensureBottles(year);c.updatedAt=Date.now();for(const e of entries){const b=c.bottles.find(x=>Number(x.size)===e.size);if(b)b.count=e.count;}save();closeModal();render();toast('Ausgangsbestände übernommen','ok');}
 function openStockEntry(){const sizes=yearSizes();openModal(`<h2>Bestandskorrektur</h2><p class="muted">Zum Beispiel bei Bruch, Eigenverbrauch oder wenn nachgezählt wurde. Positive Zahl = mehr Flaschen, negative Zahl = weniger.</p><div class="form"><label class="lbl">Flaschengröße<select id="stSize" class="field">${sizes.map(x=>`<option value="${x}">${bottleLabel(x)}</option>`).join('')}</select></label><label class="lbl">Anzahl (+ oder −)<input id="stDelta" class="field" type="number" inputmode="numeric" step="1" value="-1"></label><label class="lbl">Datum<input id="stDate" class="field" type="date" value="${localISODate()}"></label><label class="lbl">Grund<input id="stNote" class="field" placeholder="z. B. Bruch" autocomplete="off"></label></div><div class="modal-actions"><button class="btn ghost" type="button" onclick="closeModal()">Abbrechen</button><button class="btn" type="button" onclick="saveStockEntry()">Korrektur übernehmen</button></div>`);}
 function saveStockEntry(){const delta=Number(document.getElementById('stDelta').value);if(!Number.isInteger(delta)||delta===0){toast('Bitte eine ganze Zahl ungleich 0 eingeben.','error');return;}ensureBottles(year);db.stockAdjustments||=[];db.stockAdjustments.push({id:uid(),year,size:Number(document.getElementById('stSize').value),delta,type:'correction',date:document.getElementById('stDate').value,note:document.getElementById('stNote').value.trim()});save();closeModal();render();toast('Korrektur übernommen','ok');}
 function openBatch(){const sizes=yearSizes();openModal(`<h2>Produktion erfassen</h2><p class="muted">Tragt die tatsächlich abgefüllten Flaschen ein. Die Literzahl wird daraus berechnet.</p><div class="form"><label class="lbl">Produktionsdatum<input class="field" id="batchDate" type="date" value="${localISODate()}"></label><label class="lbl">Notiz<input class="field" id="batchNote" placeholder="z. B. Weihnachtsproduktion" autocomplete="off"></label>${sizes.map(s=>`<label class="lbl">${bottleLabel(s)} – Anzahl<input class="field batchQty" data-size="${s}" type="number" inputmode="numeric" min="0" step="1" value="0"></label>`).join('')}<div class="lbl"><span>Menge</span><div class="total" id="batchLitres">0 Liter</div></div></div><div class="modal-actions"><button class="btn ghost" type="button" onclick="closeModal()">Abbrechen</button><button class="btn" type="button" onclick="saveBatch()">Produktion übernehmen</button></div>`);
@@ -708,7 +751,7 @@ function normalizeCalcUnit(u){const x=String(u||'').trim().toLowerCase();return 
 function recipeQuantityFor(name,index,litres){const recipe=(db.recipe||[]);let r=recipe.find(x=>normIngredient(x.name)===normIngredient(name))||recipe[index];if(!r)return null;const unit=normalizeCalcUnit(r.unit);return {qty:Number((Number(r.qty||0)*litres/5).toFixed(4)),unit};}
 function importExistingYearCosts(){if(!EXCEL_COSTS[String(year)]){toast('Für dieses Jahr liegen keine historischen Excel-Werte vor.','error');return;}
  if(!confirm('Die aktuelle Kalkulation dieses Jahres durch die Originalwerte aus Excel ersetzen? Bereits eingetragene Kalkulationsänderungen gehen dabei verloren. Vorher bitte eine Sicherung herunterladen.'))return;
- db.costs[String(year)].planning=excelPlanForYear(year);save();renderCosts();cloudMsg('Excel-Werte für '+year+' übernommen. Nach Prüfung bitte in Dropbox speichern.','ok');}
+ db.costs[String(year)].planning=excelPlanForYear(year);db.costs[String(year)].updatedAt=Date.now();save();renderCosts();cloudMsg('Excel-Werte für '+year+' übernommen.','ok');}
 function calcAutoRecipe(){const litres=Number(document.getElementById('calcLitres')?.value)||0;document.querySelectorAll('.calcField[data-group="ingredients"]').forEach(el=>{if(el.dataset.field!=='usedQty')return;const i=Number(el.dataset.index),name=document.querySelector(`.calcField[data-group="ingredients"][data-index="${i}"][data-field="name"]`)?.value||'';const matched=recipeQuantityFor(name,i,litres);if(!matched)return;const unitEl=document.querySelector(`.calcField[data-group="ingredients"][data-index="${i}"][data-field="usedUnit"]`);el.value=matched.qty;if(unitEl)unitEl.value=matched.unit;});calcPreview();}
 function calcInput(value,field,index,group,type='number',step='.01'){return `<input class="field calcField" type="${type}" ${type==='number'?`min="0" step="${step}" inputmode="decimal"`:''} data-group="${group}" data-index="${index}" data-field="${field}" value="${esc(value??'')}" aria-label="${esc(field)}">`;}
 function calcUnitSelect(value,field,index,group){return `<select class="field calcField" data-group="${group}" data-index="${index}" data-field="${field}">${CALC_UNITS.map(u=>`<option ${u===value?'selected':''}>${u}</option>`).join('')}</select>`;}
@@ -737,29 +780,29 @@ function calcPreview(){const p=calcReadDraft(),n=calcNumbers(p),litres=Number(p.
  document.getElementById('calcActual').innerHTML=`<div class="kpis">${kpi('Geplanter Umsatz (alle Flaschen verkauft)',eur(n.plannedRevenue))}${kpi('Geplanter Gewinn',eur(plannedProfit))}${kpi('Umsatz abgegebener Verkäufe',eur(n.realizedRevenue))}${kpi('Geschätzter Gewinn inkl. Geschenk-Kosten',litres?eur(n.realizedProfit):'–')}</div><div class="tableScroll"><table><tbody><tr><td>Offene Verkaufsbestellungen (noch nicht abgegeben)</td><td style="text-align:right">${eur(n.reservedRevenue)}</td></tr><tr><td>Geschenke in der Verkaufsliste (alle Status)</td><td style="text-align:right">${fmt(n.giftCount)} Flaschen</td></tr><tr><td>Geschätzte Kosten aller abgegebenen Verkäufe und Geschenke</td><td style="text-align:right">${litres?eur(n.realizedCost):'–'}</td></tr></tbody></table></div><p class="footnote">Die geplante Rechnung nimmt an, dass alle geplanten Flaschen verkauft werden. Geschenke fließen in die geschätzten Kosten ein; offene Bestellungen sind noch kein erzielter Umsatz.</p>`;}
 function calcAdd(group){const p=calcReadDraft();p[group].push(group==='ingredients'?{name:'',packQty:'',packUnit:'g',packPrice:'',usedQty:'',usedUnit:'g'}:{name:'',amount:''});db.costs[String(year)].planning=p;renderCosts();}
 function calcRemove(group,index){const p=calcReadDraft();p[group].splice(index,1);db.costs[String(year)].planning=p;renderCosts();}
-function saveCosts(){const p=calcReadDraft(),n=calcNumbers(p);if(n.issues.length){alert('Bitte zuerst fehlende oder unpassende Packungsmengen/Einheiten korrigieren:\n'+n.issues.join('\n'));return;}if(p.litres<=0){toast('Bitte die geplante Eierlikörmenge in Litern eingeben.','error');return;}if(p.packaging.some(b=>Number(b.plannedQty)<0||!Number.isInteger(Number(b.plannedQty)))){toast('Flaschenanzahlen müssen ganze, nicht negative Zahlen sein.','error');return;}const filled=p.packaging.reduce((a,b)=>a+Number(b.size)*Number(b.plannedQty||0),0);if(filled>p.litres+.01&&!confirm('Die geplante Abfüllmenge ist größer als die geplante Eierlikörmenge. Trotzdem speichern?'))return;db.costs[String(year)].planning=p;for(const b of p.packaging){const old=db.costs[String(year)].bottles?.find(x=>Number(x.size)===Number(b.size));if(old)old.salePrice=Number(b.salePrice)||0;}save();renderCosts();toast('Kalkulation übernommen. Bitte noch in Dropbox speichern.','ok');}
+function saveCosts(){const p=calcReadDraft(),n=calcNumbers(p);if(n.issues.length){alert('Bitte zuerst fehlende oder unpassende Packungsmengen/Einheiten korrigieren:\n'+n.issues.join('\n'));return;}if(p.litres<=0){toast('Bitte die geplante Eierlikörmenge in Litern eingeben.','error');return;}if(p.packaging.some(b=>Number(b.plannedQty)<0||!Number.isInteger(Number(b.plannedQty)))){toast('Flaschenanzahlen müssen ganze, nicht negative Zahlen sein.','error');return;}const filled=p.packaging.reduce((a,b)=>a+Number(b.size)*Number(b.plannedQty||0),0);if(filled>p.litres+.01&&!confirm('Die geplante Abfüllmenge ist größer als die geplante Eierlikörmenge. Trotzdem speichern?'))return;db.costs[String(year)].planning=p;db.costs[String(year)].updatedAt=Date.now();for(const b of p.packaging){const old=db.costs[String(year)].bottles?.find(x=>Number(x.size)===Number(b.size));if(old)old.salePrice=Number(b.salePrice)||0;}save();renderCosts();toast('Kalkulation übernommen','ok');}
 
 /* ================= Einstellungen ================= */
-let lastCloudMsg='Ladet zuerst den aktuellen Stand, bevor ihr Änderungen vornehmt.';
+let lastCloudMsg='Die App gleicht sich automatisch mit Dropbox ab.';
 function renderSettings(){document.getElementById('settings').innerHTML=`
 <div class="panel export-panel"><div><h2>Als Excel exportieren</h2><p class="muted">Erstellt eine Excel-Datei mit dem aktuellen Stand dieses Geräts: Übersicht, alle Bestellungen, Lager, Lagerbewegungen, Kalkulation und Rezept – für alle Jahre.</p></div><button class="btn nog" type="button" onclick="exportExcel()">${ic('table')}Excel-Datei erstellen</button></div>
 <div class="panel"><div class="panel-head"><h2>Dropbox-Verbindung</h2></div>
-<p class="muted">Für den gemeinsamen Datenstand. Beim ersten Mal oder nach Ablauf der Anmeldung erneut verbinden.</p>
+<p class="muted">Für den gemeinsamen Datenstand. Einmal pro Gerät verbinden – und erneut, falls die Anmeldung abläuft.</p>
 <label class="lbl" style="max-width:420px">Dropbox-App-Schlüssel<input id="appKey" class="field" placeholder="Öffentlicher App-Schlüssel" autocomplete="off"></label>
 <div class="set-row"><button class="btn soft" type="button" onclick="connectDropbox()">Dropbox verbinden</button><button class="btn ghost" type="button" onclick="disconnectDropbox()">Verbindung auf diesem Gerät trennen</button></div>
 <p id="cloudMessage" class="notice" role="status">${esc(lastCloudMsg)}</p></div>
-<div class="panel"><h2>So funktioniert die Nutzung</h2><ol class="guide"><li><b>Laden:</b> Oben auf „Laden“ tippen, bevor ihr etwas ändert.</li><li><b>Bearbeiten:</b> Bestellungen, Produktionen oder Kalkulationen eintragen.</li><li><b>Speichern:</b> Oben auf „In Dropbox speichern“ tippen. Erst danach sieht das andere Gerät die Änderungen nach erneutem Laden.</li></ol><p class="muted">Wer nur nachschaut, muss nicht speichern. Bitte nicht gleichzeitig auf zwei Geräten bearbeiten.</p></div>
+<div class="panel"><h2>So funktioniert der Abgleich</h2><ul class="guide"><li><b>Automatisch:</b> Jede Änderung wird nach etwa einer Sekunde in Dropbox gespeichert. Beim Öffnen, beim Zurückkehren in die App und jede Minute holt sich die App den aktuellen Stand.</li><li><b>Beide Geräte gleichzeitig:</b> Die App führt die Änderungen zusammen. Nur wenn derselbe Eintrag auf beiden Geräten geändert wurde, gilt die zuletzt gemachte Änderung.</li><li><b>Ohne Internet:</b> Ihr könnt normal weiterarbeiten. Die Änderungen werden übertragen, sobald wieder eine Verbindung besteht.</li><li><b>Statuspunkt oben:</b> grün = abgeglichen, gold = wird gerade gespeichert oder offline, rot = Problem. „Abgleichen“ stößt den Abgleich sofort an.</li></ul></div>
 <div class="panel"><h2>Jahre verwalten</h2><p class="muted">Ein neues Jahr übernimmt Flaschengrößen und Kalkulationsvorlagen des Vorjahrs, aber keine Bestellungen und keine Anfangsbestände.</p><button class="btn soft" type="button" onclick="addYear()">${ic('plus')}Nächstes Jahr anlegen</button></div>
-<div class="panel"><h2>Datensicherung &amp; Wiederherstellung</h2><p class="muted">Sichert eure Daten regelmäßig auf einem Gerät. Eine Sicherungsdatei enthält auch Kundennamen und gehört nicht auf GitHub.</p><div class="set-row"><button class="btn soft" type="button" onclick="downloadBackup()">${ic('download')}Sicherung herunterladen</button><label class="btn ghost file-btn">Sicherung einlesen<input type="file" accept=".json,application/json" hidden onchange="restoreBackup(event)"></label></div><div class="notice">Wiederherstellen ersetzt den Datenstand auf diesem Gerät. Danach erst prüfen und bewusst in Dropbox speichern.</div></div>
-<div class="panel"><details class="more"><summary>Ersteinrichtung &amp; alte Daten</summary><ol class="guide"><li>GitHub Pages für das öffentliche, <b>datenfreie</b> App-Gerüst aktivieren und die bereinigte <code>index.html</code> veröffentlichen.</li><li>In der Dropbox-Entwicklerverwaltung eine App mit Zugriff <b>App-Ordner</b> erstellen.</li><li>Unter Berechtigungen <code>files.content.read</code>, <code>files.content.write</code> und <code>files.metadata.read</code> aktivieren.</li><li>Unter Einstellungen die exakte HTTPS-Webadresse als <b>Weiterleitungsadresse</b> eintragen.</li><li>Den öffentlichen <b>App-Schlüssel</b> oben bei „Dropbox-Verbindung“ eintragen (niemals das App-Geheimnis), dann „Dropbox verbinden“ wählen und den Zugriff erlauben.</li><li>Auf dem ersten Gerät den gemeinsamen Stand speichern; auf dem zweiten Gerät mit demselben Dropbox-Konto verbinden und „Laden“ wählen.</li></ol><p class="muted">Die gemeinsame Datei liegt in eurer Dropbox unter <b>Apps → (Name eurer Dropbox-App) → eierlikoer-daten.json</b>.</p><div class="set-row"><label class="btn ghost file-btn">Historische Daten importieren<input type="file" accept=".json,application/json" hidden onchange="importHistoryFile(event)"></label></div><p class="footnote">Historische Bestände und uneinheitliche Excel-Kalkulationen müssen weiterhin überprüft werden. Keine Importdateien mit Kundendaten öffentlich hochladen.</p></details></div>`;updateCloudUI();}
-async function importHistoryFile(event){const file=event.target.files?.[0];event.target.value='';if(!file)return;let incoming;try{incoming=JSON.parse(await file.text());if(!Array.isArray(incoming.orders)||!incoming.costs||!Array.isArray(incoming.recipe))throw Error('Unbekanntes Dateiformat');}catch(e){toast('Import nicht möglich: '+e.message,'error');return;}const existing=new Set(db.orders.map(o=>String(o.id))),newOrders=incoming.orders.filter(o=>!existing.has(String(o.id)));const oldYears=Object.keys(incoming.costs);const costYears=oldYears.filter(y=>!db.costs[y]||(!db.costs[y].ingredients?.length&&!db.costs[y].plannedLitres&&!db.costs[y].bottles?.some(b=>b.count)));const answer=confirm(`Historie importieren?\n${newOrders.length} zusätzliche Bestellungen / Geschenke.\n${costYears.length} Kalkulationsjahre werden ergänzt.\nVorhandene Einträge werden NICHT überschrieben.\n\nBitte vorher eine Sicherung herunterladen. Der Import wird zunächst nur auf diesem Gerät gespeichert.`);if(!answer)return;db.orders.push(...newOrders);for(const y of costYears)db.costs[y]=incoming.costs[y];if(!db.recipe?.length)db.recipe=incoming.recipe;db.importedAt=new Date().toISOString();save();refreshYears();render();cloudMsg(`Import abgeschlossen: ${newOrders.length} Einträge ergänzt. Bitte Bestände und Kalkulationen prüfen, dann in Dropbox speichern.`,'ok');}
-async function restoreBackup(event){const f=event.target.files?.[0];event.target.value='';if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.orders)||!data.costs||!Array.isArray(data.recipe))throw Error('Unbekanntes Dateiformat');if(!confirm('Datenstand auf diesem Gerät vollständig durch diese Sicherung ersetzen? Bitte vorher eine aktuelle Sicherung herunterladen.'))return;db=data;save();refreshYears();go('dashboard');toast('Sicherung eingelesen. Bitte prüfen und erst danach in Dropbox speichern.','ok');}catch(e){toast('Sicherung konnte nicht eingelesen werden: '+e.message,'error')}}
+<div class="panel"><h2>Datensicherung &amp; Wiederherstellung</h2><p class="muted">Sichert eure Daten regelmäßig auf einem Gerät. Eine Sicherungsdatei enthält auch Kundennamen und gehört nicht auf GitHub.</p><div class="set-row"><button class="btn soft" type="button" onclick="downloadBackup()">${ic('download')}Sicherung herunterladen</button><label class="btn ghost file-btn">Sicherung einlesen<input type="file" accept=".json,application/json" hidden onchange="restoreBackup(event)"></label></div><div class="notice">„Sicherung einlesen“ ersetzt den kompletten Datenstand – bei verbundener Dropbox auch auf dem anderen Gerät.</div></div>
+<div class="panel"><details class="more"><summary>Ersteinrichtung &amp; alte Daten</summary><ol class="guide"><li>GitHub Pages für das öffentliche, <b>datenfreie</b> App-Gerüst aktivieren und die bereinigte <code>index.html</code> veröffentlichen.</li><li>In der Dropbox-Entwicklerverwaltung eine App mit Zugriff <b>App-Ordner</b> erstellen.</li><li>Unter Berechtigungen <code>files.content.read</code>, <code>files.content.write</code> und <code>files.metadata.read</code> aktivieren.</li><li>Unter Einstellungen die exakte HTTPS-Webadresse als <b>Weiterleitungsadresse</b> eintragen.</li><li>Den öffentlichen <b>App-Schlüssel</b> oben bei „Dropbox-Verbindung“ eintragen (niemals das App-Geheimnis), dann „Dropbox verbinden“ wählen und den Zugriff erlauben.</li><li>Auf dem ersten Gerät verbinden – die App legt die gemeinsame Datei an. Danach das zweite Gerät mit demselben Dropbox-Konto verbinden; es holt sich den Stand automatisch.</li></ol><p class="muted">Die gemeinsame Datei liegt in eurer Dropbox unter <b>Apps → (Name eurer Dropbox-App) → eierlikoer-daten.json</b>.</p><div class="set-row"><label class="btn ghost file-btn">Historische Daten importieren<input type="file" accept=".json,application/json" hidden onchange="importHistoryFile(event)"></label></div><p class="footnote">Historische Bestände und uneinheitliche Excel-Kalkulationen müssen weiterhin überprüft werden. Keine Importdateien mit Kundendaten öffentlich hochladen.</p></details></div>`;updateCloudUI();}
+async function importHistoryFile(event){const file=event.target.files?.[0];event.target.value='';if(!file)return;let incoming;try{incoming=JSON.parse(await file.text());if(!Array.isArray(incoming.orders)||!incoming.costs||!Array.isArray(incoming.recipe))throw Error('Unbekanntes Dateiformat');}catch(e){toast('Import nicht möglich: '+e.message,'error');return;}const existing=new Set(db.orders.map(o=>String(o.id))),newOrders=incoming.orders.filter(o=>!existing.has(String(o.id)));const oldYears=Object.keys(incoming.costs);const costYears=oldYears.filter(y=>!db.costs[y]||(!db.costs[y].ingredients?.length&&!db.costs[y].plannedLitres&&!db.costs[y].bottles?.some(b=>b.count)));const answer=confirm(`Historie importieren?\n${newOrders.length} zusätzliche Bestellungen / Geschenke.\n${costYears.length} Kalkulationsjahre werden ergänzt.\nVorhandene Einträge werden NICHT überschrieben.\n\nBitte vorher eine Sicherung herunterladen. Der Import wird anschließend automatisch mit Dropbox abgeglichen.`);if(!answer)return;db.orders.push(...newOrders);for(const y of costYears)db.costs[y]={...incoming.costs[y],updatedAt:Date.now()};if(!db.recipe?.length)db.recipe=incoming.recipe;db.importedAt=new Date().toISOString();save();refreshYears();render();cloudMsg(`Import abgeschlossen: ${newOrders.length} Einträge ergänzt. Bitte Bestände und Kalkulationen prüfen.`,'ok');}
+async function restoreBackup(event){const f=event.target.files?.[0];event.target.value='';if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.orders)||!data.costs||!Array.isArray(data.recipe))throw Error('Unbekanntes Dateiformat');if(!confirm(tokenData?'Den kompletten Datenstand durch diese Sicherung ersetzen?\n\nDas gilt für dieses Gerät UND für Dropbox – also auch für das andere Gerät. Bitte vorher eine aktuelle Sicherung herunterladen.':'Datenstand auf diesem Gerät vollständig durch diese Sicherung ersetzen? Bitte vorher eine aktuelle Sicherung herunterladen.'))return;db=data;changeSeq++;dirty=true;persistLocal();refreshYears();go('dashboard');if(tokenData)syncNow({overwrite:true,reason:'restore'});else toast('Sicherung eingelesen','ok');}catch(e){toast('Sicherung konnte nicht eingelesen werden: '+e.message,'error')}}
 function downloadFile(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
 function downloadBackup(){downloadFile(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'eierlikoer-sicherung-'+localISODate()+'.json');}
 
 /* ================= Excel-Export (echte .xlsx-Datei, ohne externe Bibliothek) ================= */
 const XL={HEAD:1,EUR:2,DATE:3,BOLD:4,BOLDEUR:5,TITLE:6,DEC:7};
-const XL_STYLES='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00\\ &quot;€&quot;"/></numFmts><fonts count="3"><font><sz val="11"/><color theme="1"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><color rgb="FF1F3D2E"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="14"/><color rgb="FF1F3D2E"/><name val="Calibri"/><family val="2"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF6E7B0"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FF1F3D2E"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="14" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Standard" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+const XL_STYLES='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00\\ &quot;€&quot;"/></numFmts><fonts count="3"><font><sz val="11"/><color theme="1"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><color rgb="FF1F3D2E"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="14"/><color rgb="FF1F3D2E"/><name val="Calibri"/><family val="2"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF4E9C8"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FF1F3D2E"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="14" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Standard" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
 function xlEsc(s){return String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function xlCol(i){let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;}
 function xlDate(iso){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||'');return m?(Date.UTC(+m[1],+m[2]-1,+m[3])-Date.UTC(1899,11,30))/864e5:null;}
@@ -797,14 +840,14 @@ function buildExportSheets(){
  const H=t=>({v:t,s:XL.HEAD}),E=n=>({v:Number(n)||0,s:XL.EUR}),D=iso=>iso?{v:iso,date:true}:'',N=n=>Math.round((Number(n)||0)*1000)/1000;
  const years=[...new Set([...Object.keys(db.costs||{}),...db.orders.map(o=>String(o.year))])].map(Number).filter(Number.isFinite).sort((a,b)=>b-a);
  const now=new Date(),sheets=[];
- const ov=[[{v:`Eierlikör Verkauf – Stand vom ${now.toLocaleDateString('de-DE')}, ${now.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr`,s:XL.TITLE}],[],[H('Jahr'),H('Umsatz Verkäufe'),H('davon abgegeben'),H('davon noch offen'),H('Verkaufte Flaschen'),H('Verkaufte Liter'),H('Verschenkte Flaschen'),H('Einträge noch offen')]];
- for(const y of years){const s=stats(y);ov.push([y,E(s.revenue),E(s.deliveredRevenue),E(s.openRevenue),s.salesBottles,N(s.salesLitres),s.giftBottles,s.open]);}
+ const ov=[[{v:`Eierlikör Verkauf – Stand vom ${now.toLocaleDateString('de-DE')}, ${now.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr`,s:XL.TITLE}],[],[H('Jahr'),H('Umsatz Verkäufe'),H('Kassenstand (bezahlt)'),H('noch nicht bezahlt'),H('davon abgegeben'),H('Verkaufte Flaschen'),H('Verkaufte Liter'),H('Verschenkte Flaschen'),H('Einträge noch offen')]];
+ for(const y of years){const s=stats(y);ov.push([y,E(s.revenue),E(s.paidRevenue),E(s.unpaidRevenue),E(s.deliveredRevenue),s.salesBottles,N(s.salesLitres),s.giftBottles,s.open]);}
  if(dirty&&tokenData)ov.push([],['Hinweis: Enthält auch Änderungen, die noch nicht in Dropbox gespeichert sind.']);
- sheets.push({name:'Übersicht',rows:ov,widths:[10,17,17,17,17,15,19,18],header:2});
- const ord=[[H('Jahr'),H('Bestelldatum'),H('Art'),H('Name / Empfänger'),H('Menge'),H('Größe (ml)'),H('Preis je Flasche'),H('Betrag'),H('Abgegeben'),H('Abgabedatum'),H('Bemerkung')]];
+ sheets.push({name:'Übersicht',rows:ov,widths:[10,17,20,18,17,17,15,19,18],header:2});
+ const ord=[[H('Jahr'),H('Bestelldatum'),H('Art'),H('Name / Empfänger'),H('Menge'),H('Größe (ml)'),H('Preis je Flasche'),H('Betrag'),H('Bezahlt'),H('Bezahlt am'),H('Abgegeben'),H('Abgabedatum'),H('Bemerkung')]];
  const list=[...db.orders].sort((a,b)=>(Number(b.year)-Number(a.year))||String(a.date||'9999').localeCompare(String(b.date||'9999'))||String(a.name||'').localeCompare(String(b.name||''),'de'));
- for(const o of list){const sale=o.type==='Verkauf';ord.push([Number(o.year)||'',D(o.date),o.type||'',o.name||'',Number(o.qty)||0,Math.round(Number(o.size)*1000),sale?E(o.unitPrice):'',sale?E((Number(o.qty)||0)*(Number(o.unitPrice)||0)):'',o.delivered?'Ja':'Nein',D(o.deliveredDate),o.note||'']);}
- sheets.push({name:'Bestellungen',rows:ord,widths:[8,14,11,30,8,11,15,12,11,14,40],header:0,filter:true});
+ for(const o of list){const sale=o.type==='Verkauf';ord.push([Number(o.year)||'',D(o.date),o.type||'',o.name||'',Number(o.qty)||0,Math.round(Number(o.size)*1000),sale?E(o.unitPrice):'',sale?E((Number(o.qty)||0)*(Number(o.unitPrice)||0)):'',sale?(o.paid?'Ja':'Nein'):'',sale&&o.paid?D(o.paidDate):'',o.delivered?'Ja':'Nein',D(o.deliveredDate),o.note||'']);}
+ sheets.push({name:'Bestellungen',rows:ord,widths:[8,14,11,30,8,11,15,12,10,13,11,14,40],header:0,filter:true});
  const st=[[H('Jahr'),H('Größe (ml)'),H('Ausgangsbestand'),H('Produktion & Korrekturen'),H('Abgegeben'),H('Im Lager'),H('Reserviert (noch offen)'),H('Frei verfügbar')]];
  for(const y of years)for(const b of inventory(y))st.push([y,Math.round(Number(b.size)*1000),Number(b.count)||0,b.adjustments,b.delivered,b.onHand,b.reserved,b.available]);
  sheets.push({name:'Lager',rows:st,widths:[8,11,16,24,12,11,22,15],header:0,filter:true});
@@ -827,30 +870,81 @@ function buildExportSheets(){
  return sheets;}
 function exportExcel(){try{const blob=xlBook(buildExportSheets());downloadFile(blob,`eierlikoer-stand-${localISODate()}.xlsx`);toast('Excel-Datei erstellt','ok');}catch(e){console.error(e);toast('Excel-Export fehlgeschlagen: '+e.message,'error');}}
 
-/* ================= Dropbox (Ablauf unverändert übernommen) ================= */
-function cloudMsg(message,kind){lastCloudMsg=message;const el=document.getElementById('cloudMessage');if(el)el.textContent=message;toast(message,kind||(/fehlgeschlagen|konflikt|abgebrochen|nicht möglich/i.test(message)?'error':'info'));}
-function updateCloudUI(){const sync=document.getElementById('sync');if(!sync)return;const state=!tokenData?'off':dirty?'dirty':'ok';sync.dataset.state=state;
- const [long,short]={off:['Nicht mit Dropbox verbunden','Nur lokal'],ok:['Dropbox verbunden','Verbunden'],dirty:['Nicht in Dropbox gespeichert','Nicht gespeichert']}[state];
- document.getElementById('syncLong').textContent=long;document.getElementById('syncShort').textContent=short;
- document.getElementById('connectBtn').hidden=!!tokenData;document.getElementById('loadBtn').hidden=!tokenData;document.getElementById('uploadBtn').hidden=!tokenData;
- document.getElementById('uploadBtn').classList.toggle('nog',state==='dirty');
- document.body.classList.toggle('dirty',dirty);document.body.classList.toggle('connected',!!tokenData);
+/* ================= Dropbox: automatischer Abgleich =================
+   Anmeldung (PKCE) und Dateizugriff wie bisher. Neu: Die App lädt beim Öffnen, beim Zurückkehren
+   und jede Minute den aktuellen Stand und speichert kurz nach jeder Änderung. Haben beide Geräte
+   gleichzeitig etwas geändert, werden die Stände eintragsweise zusammengeführt. */
+let changeSeq=0,syncing=false,syncQueued=null,syncTimer=null,lastSyncAt=null,syncProblem=null,pendingRender=false,lastProblemMsg='';
+function persistLocal(){LS.set('likoer_db',JSON.stringify(db));if(dirty)LS.set('likoer_dirty','1');else LS.del('likoer_dirty');if(remoteRev)LS.set('likoer_remote_rev',remoteRev);else LS.del('likoer_remote_rev');}
+function cloudMsg(message,kind){lastCloudMsg=message;const el=document.getElementById('cloudMessage');if(el)el.textContent=message;toast(message,kind||(/fehlgeschlagen|konflikt|abgebrochen|nicht möglich|abgelaufen/i.test(message)?'error':'info'));}
+const hhmm=d=>d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+function updateCloudUI(){const sync=document.getElementById('sync');if(!sync)return;let state,long,short;
+ if(!tokenData){state='off';long='Nicht mit Dropbox verbunden';short='Nur lokal';}
+ else if(syncing){state='busy';long='Wird mit Dropbox abgeglichen …';short='Gleicht ab …';}
+ else if(syncProblem==='offline'){state='warn';long='Offline – Änderungen werden später übertragen';short='Offline';}
+ else if(syncProblem){state='error';long='Abgleich fehlgeschlagen';short='Fehler';}
+ else if(dirty){state='busy';long='Änderungen werden gespeichert …';short='Speichert …';}
+ else{state='ok';long=lastSyncAt?`Mit Dropbox abgeglichen um ${hhmm(lastSyncAt)}`:'Dropbox verbunden';short=lastSyncAt?`Aktuell (${hhmm(lastSyncAt)})`:'Verbunden';}
+ sync.dataset.state=state;document.getElementById('syncLong').textContent=long;document.getElementById('syncShort').textContent=short;
+ document.getElementById('connectBtn').hidden=!!tokenData;const sb=document.getElementById('syncBtn');sb.hidden=!tokenData;sb.disabled=syncing;
  const keyField=document.getElementById('appKey');if(keyField&&document.activeElement!==keyField)keyField.value=LS.get(keyKey)||'';}
-function setSyncBusy(kind){const l=document.getElementById('loadBtn'),u=document.getElementById('uploadBtn');l.disabled=u.disabled=!!kind;document.querySelectorAll('.savebar .btn').forEach(b=>{b.disabled=!!kind;b.textContent=kind==='save'?'Speichert …':'Speichern';});l.querySelector('span').textContent=kind==='load'?'Lädt …':'Laden';u.querySelectorAll('span').forEach(s=>{s.textContent=kind==='save'?'Speichert …':(s.classList.contains('long')?'In Dropbox speichern':'Speichern');});}
+function refreshView(){const a=document.activeElement,typing=a&&a.closest&&a.closest('main')&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName);if(document.body.classList.contains('modal-open')||typing||page==='costs'){pendingRender=true;return;}pendingRender=false;render();}
+document.addEventListener('focusout',()=>{if(pendingRender)setTimeout(()=>{if(pendingRender)refreshView();},0);});
+/* Zusammenführen: pro Eintrag gewinnt die zuletzt gemachte Änderung, Gelöschtes bleibt gelöscht. */
+const itemKey=x=>String(x.id??JSON.stringify(x));
+function tomb(kind,key){db.deleted||={};(db.deleted[kind]||=[]).push(String(key));}
+function mergeDb(local,remote){const out={...local,...remote};
+ const dead=k=>new Set([...(local.deleted?.[k]||[]),...(remote.deleted?.[k]||[])]);const del={orders:dead('orders'),stock:dead('stock'),batches:dead('batches')};
+ out.deleted={orders:[...del.orders],stock:[...del.stock],batches:[...del.batches]};
+ const mergeList=(a=[],b=[],gone)=>{const m=new Map();for(const x of b)m.set(itemKey(x),x);for(const x of a){const k=itemKey(x),r=m.get(k);if(!r||(Number(x.updatedAt)||0)>(Number(r.updatedAt)||0))m.set(k,x);}return [...m.values()].filter(x=>!gone.has(itemKey(x)));};
+ out.orders=mergeList(local.orders,remote.orders,del.orders);
+ out.stockAdjustments=mergeList(local.stockAdjustments,remote.stockAdjustments,del.stock);
+ out.productionBatches=mergeList(local.productionBatches,remote.productionBatches,del.batches);
+ out.costs={...(remote.costs||{})};for(const [y,c] of Object.entries(local.costs||{})){const r=out.costs[y];if(!r||(Number(c.updatedAt)||0)>(Number(r.updatedAt)||0))out.costs[y]=c;}
+ out.recipe=remote.recipe?.length?remote.recipe:local.recipe;return out;}
 function redirectUri(){return location.origin+location.pathname;}
 function b64url(bytes){return btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 async function sha256(s){return new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));}
 async function connectDropbox(){if(location.protocol!=='https:'&&location.hostname!=='localhost'){alert('Für die Dropbox-Anmeldung muss die App unter einer HTTPS-Adresse erreichbar sein. Eine lokale HTML-Datei reicht dafür nicht.');return;}const key=document.getElementById('appKey').value.trim();if(!key){toast('Bitte zuerst den Dropbox-App-Schlüssel eintragen.','error');return;}LS.set(keyKey,key);const verifier=b64url(crypto.getRandomValues(new Uint8Array(32))),challenge=b64url(await sha256(verifier)),state=b64url(crypto.getRandomValues(new Uint8Array(16)));SS.set('dbx_pkce',JSON.stringify({verifier,state}));const url=new URL('https://www.dropbox.com/oauth2/authorize');Object.entries({client_id:key,response_type:'code',token_access_type:'offline',code_challenge_method:'S256',code_challenge:challenge,redirect_uri:redirectUri(),state}).forEach(([k,v])=>url.searchParams.set(k,v));location.assign(url.toString());}
-async function handleDropboxCallback(){const params=new URLSearchParams(location.search);if(!params.has('code')&&!params.has('error'))return;history.replaceState({},'',redirectUri());if(params.has('error')){cloudMsg('Dropbox-Anmeldung abgebrochen: '+params.get('error'));return;}const pkce=parseJSON(SS.get('dbx_pkce'));SS.del('dbx_pkce');if(!pkce||params.get('state')!==pkce.state){cloudMsg('Sicherheitsprüfung der Dropbox-Anmeldung fehlgeschlagen.');return;}const body=new URLSearchParams({code:params.get('code'),grant_type:'authorization_code',client_id:LS.get(keyKey),code_verifier:pkce.verifier,redirect_uri:redirectUri()});try{const r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body});const x=await r.json();if(!r.ok)throw Error(x.error_description||x.error||r.status);tokenData={access_token:x.access_token,refresh_token:x.refresh_token,expires_at:Date.now()+x.expires_in*1000};LS.set(tokenKey,JSON.stringify(tokenData));cloudMsg('Dropbox verbunden. Bitte zuerst „Laden“ wählen.','ok');updateCloudUI();}catch(e){cloudMsg('Dropbox-Anmeldung fehlgeschlagen: '+e.message);}}
+async function handleDropboxCallback(){const params=new URLSearchParams(location.search);if(!params.has('code')&&!params.has('error'))return;history.replaceState({},'',redirectUri());if(params.has('error')){cloudMsg('Dropbox-Anmeldung abgebrochen: '+params.get('error'));return;}const pkce=parseJSON(SS.get('dbx_pkce'));SS.del('dbx_pkce');if(!pkce||params.get('state')!==pkce.state){cloudMsg('Sicherheitsprüfung der Dropbox-Anmeldung fehlgeschlagen.');return;}const body=new URLSearchParams({code:params.get('code'),grant_type:'authorization_code',client_id:LS.get(keyKey),code_verifier:pkce.verifier,redirect_uri:redirectUri()});try{const r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body});const x=await r.json();if(!r.ok)throw Error(x.error_description||x.error||r.status);tokenData={access_token:x.access_token,refresh_token:x.refresh_token,expires_at:Date.now()+x.expires_in*1000};LS.set(tokenKey,JSON.stringify(tokenData));cloudMsg('Dropbox verbunden. Die App gleicht sich ab jetzt automatisch ab.','ok');updateCloudUI();}catch(e){cloudMsg('Dropbox-Anmeldung fehlgeschlagen: '+e.message);}}
 async function accessToken(){if(!tokenData)throw Error('Bitte zuerst Dropbox verbinden.');if(Date.now()<tokenData.expires_at-60000)return tokenData.access_token;const body=new URLSearchParams({grant_type:'refresh_token',refresh_token:tokenData.refresh_token,client_id:LS.get(keyKey)});const r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body});const x=await r.json();if(!r.ok)throw Error(x.error_description||x.error||r.status);tokenData={...tokenData,access_token:x.access_token,expires_at:Date.now()+x.expires_in*1000};LS.set(tokenKey,JSON.stringify(tokenData));return tokenData.access_token;}
 async function dbxMeta(){const r=await fetch('https://api.dropboxapi.com/2/files/get_metadata',{method:'POST',headers:{Authorization:'Bearer '+await accessToken(),'Content-Type':'application/json'},body:JSON.stringify({path:DROPBOX_PATH})});if(r.status===409)return null;if(!r.ok)throw Error('Dropbox-Metadaten: '+r.status+' '+(await r.text()).slice(0,200));return r.json();}
-async function loadDropbox(){if(dirty&&!confirm('Auf diesem Gerät gibt es Änderungen, die noch nicht in Dropbox gespeichert sind. Diese beim Laden verwerfen?'))return;setSyncBusy('load');try{const meta=await dbxMeta();if(!meta){cloudMsg('Noch keine gemeinsame Datei vorhanden. Mit „In Dropbox speichern“ legt ihr sie erstmals an.');remoteRev=null;LS.del('likoer_remote_rev');return;}const r=await fetch('https://content.dropboxapi.com/2/files/download',{method:'POST',headers:{Authorization:'Bearer '+await accessToken(),'Dropbox-API-Arg':JSON.stringify({path:DROPBOX_PATH})}});if(!r.ok)throw Error('Download: '+r.status);const parsed=JSON.parse(await r.text());if(!parsed||!Array.isArray(parsed.orders)||!parsed.costs||!Array.isArray(parsed.recipe))throw Error('Dateiformat unerwartet – nichts überschrieben.');db=parsed;refreshYears();remoteRev=meta.rev;LS.set('likoer_db',JSON.stringify(db));LS.set('likoer_remote_rev',remoteRev);dirty=false;LS.del('likoer_dirty');render();updateCloudUI();cloudMsg('Aktueller Stand aus Dropbox geladen.','ok');}catch(e){cloudMsg('Laden fehlgeschlagen: '+e.message,'error');}finally{setSyncBusy(null);}}
-async function uploadDropbox(){if(!tokenData){toast('Bitte zuerst unter Einstellungen Dropbox verbinden.','error');return;}setSyncBusy('save');try{const meta=await dbxMeta();if(meta&&(!remoteRev||meta.rev!==remoteRev)){cloudMsg('Speicherkonflikt: In Dropbox liegt inzwischen ein anderer Stand. Bitte erst eine Sicherung herunterladen und dann den aktuellen Stand laden. Es wurde nichts überschrieben.','error');return;}if(!meta&&!confirm('Noch keine Dropbox-Datei vorhanden. Den aktuellen Datenstand dieses Geräts als gemeinsame Datei anlegen?'))return;const mode=meta?{'.tag':'update',update:remoteRev}:{'.tag':'add'};const r=await fetch('https://content.dropboxapi.com/2/files/upload',{method:'POST',headers:{Authorization:'Bearer '+await accessToken(),'Content-Type':'application/octet-stream','Dropbox-API-Arg':JSON.stringify({path:DROPBOX_PATH,mode,autorename:false,mute:true})},body:JSON.stringify(db)});if(!r.ok){if(r.status===409)throw Error('Speicherkonflikt: Die Datei wurde inzwischen verändert. Bitte erst eine Sicherung herunterladen und neu laden.');throw Error('Upload: '+r.status+' '+(await r.text()).slice(0,160));}const result=await r.json();remoteRev=result.rev;LS.set('likoer_remote_rev',remoteRev);dirty=false;LS.del('likoer_dirty');updateCloudUI();cloudMsg('In Dropbox gespeichert. Das andere Gerät kann jetzt laden.','ok');}catch(e){cloudMsg('Speichern fehlgeschlagen: '+e.message,'error');}finally{setSyncBusy(null);}}
-function disconnectDropbox(){tokenData=null;SS.del(tokenKey);LS.del(tokenKey);updateCloudUI();cloudMsg('Dropbox auf diesem Gerät getrennt. Die Daten auf diesem Gerät bleiben erhalten.','ok');}
+async function dbxDownload(){const r=await fetch('https://content.dropboxapi.com/2/files/download',{method:'POST',headers:{Authorization:'Bearer '+await accessToken(),'Dropbox-API-Arg':JSON.stringify({path:DROPBOX_PATH})}});if(!r.ok)throw Error('Download: '+r.status);const parsed=parseJSON(await r.text());if(!parsed||!Array.isArray(parsed.orders)||!parsed.costs||!Array.isArray(parsed.recipe))throw Error('Dateiformat in Dropbox unerwartet – nichts überschrieben.');return parsed;}
+async function dbxUpload(data,mode){const r=await fetch('https://content.dropboxapi.com/2/files/upload',{method:'POST',headers:{Authorization:'Bearer '+await accessToken(),'Content-Type':'application/octet-stream','Dropbox-API-Arg':JSON.stringify({path:DROPBOX_PATH,mode,autorename:false,mute:true})},body:JSON.stringify(data)});if(r.status===409)return null;if(!r.ok)throw Error('Upload: '+r.status+' '+(await r.text()).slice(0,160));return r.json();}
+async function syncCore(opts){let meta=await dbxMeta();
+ if(!meta){if(!confirm('In Dropbox gibt es noch keine gemeinsame Datei. Den Datenstand dieses Geräts als gemeinsame Datei anlegen?'))return 'skipped';const seq=changeSeq,res=await dbxUpload(db,{'.tag':'add'});if(!res)throw Error('Speicherkonflikt beim Anlegen der Datei.');remoteRev=res.rev;if(changeSeq===seq)dirty=false;persistLocal();return 'created';}
+ let merged=false;
+ for(let attempt=0;attempt<4;attempt++){
+  if(meta.rev!==remoteRev&&!opts.overwrite){const remote=await dbxDownload();const hadLocal=dirty;db=hadLocal?mergeDb(db,remote):remote;remoteRev=meta.rev;persistLocal();refreshYears();refreshView();if(!hadLocal)return 'pulled';merged=true;}
+  if(!dirty&&!opts.overwrite)return merged?'merged':'same';
+  const seq=changeSeq,res=await dbxUpload(db,{'.tag':'update',update:opts.overwrite?meta.rev:remoteRev});
+  if(res){remoteRev=res.rev;if(changeSeq===seq)dirty=false;persistLocal();return merged?'merged':'pushed';}
+  meta=await dbxMeta();if(!meta)throw Error('Die gemeinsame Datei in Dropbox wurde gelöscht.');}
+ throw Error('Speicherkonflikt – bitte gleich noch einmal versuchen.');}
+function scheduleSync(delay=800){if(!tokenData)return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow({reason:'change'}),delay);}
+async function syncNow(opts={}){if(!tokenData)return;clearTimeout(syncTimer);syncTimer=null;
+ if(syncing){syncQueued={...(syncQueued||{}),...opts};return;}
+ syncing=true;updateCloudUI();
+ try{const result=await syncCore(opts);syncProblem=null;lastProblemMsg='';if(result!=='skipped')lastSyncAt=new Date();
+  if(result==='pulled'&&opts.reason!=='start')toast('Neuer Stand vom anderen Gerät geladen','info');
+  else if(result==='merged')toast('Änderungen vom anderen Gerät wurden übernommen','ok');
+  else if(result==='created')cloudMsg('Gemeinsame Datei in Dropbox angelegt.','ok');
+  else if(opts.reason==='manual')toast(result==='pushed'?'In Dropbox gespeichert':'Alles aktuell','ok');
+  else if(opts.reason==='restore')toast('Sicherung eingelesen und in Dropbox gespeichert','ok');}
+ catch(e){const offline=!navigator.onLine||e instanceof TypeError,expired=/invalid_grant|expired|malformed|invalid_access_token|\b401\b/i.test(e.message||'');syncProblem=offline?'offline':(e.message||'Fehler');
+  const msg=offline?'Keine Internetverbindung. Änderungen bleiben auf diesem Gerät und werden automatisch übertragen.':expired?'Die Dropbox-Anmeldung ist abgelaufen. Bitte unter Einstellungen „Dropbox verbinden“ wählen.':'Abgleich mit Dropbox fehlgeschlagen: '+e.message;
+  if(msg!==lastProblemMsg||opts.reason==='manual'){lastProblemMsg=msg;cloudMsg(msg,offline?'info':'error');}}
+ finally{syncing=false;updateCloudUI();if(syncQueued){const q=syncQueued;syncQueued=null;setTimeout(()=>syncNow(q),150);}else if(dirty&&!syncProblem)scheduleSync(800);}}
+function disconnectDropbox(){clearTimeout(syncTimer);tokenData=null;syncProblem=null;lastSyncAt=null;SS.del(tokenKey);LS.del(tokenKey);updateCloudUI();cloudMsg('Dropbox auf diesem Gerät getrennt. Die Daten auf diesem Gerät bleiben erhalten.','ok');}
+document.addEventListener('visibilitychange',()=>{if(!tokenData)return;if(document.visibilityState==='visible'){if(dirty||!lastSyncAt||Date.now()-lastSyncAt>5000)syncNow({reason:'focus'});}else if(dirty)syncNow({reason:'hide'});});
+window.addEventListener('pagehide',()=>{if(tokenData&&dirty)syncNow({reason:'hide'});});
+window.addEventListener('online',()=>{if(tokenData)syncNow({reason:'online'});});
+setInterval(()=>{if(tokenData&&document.visibilityState==='visible'&&!syncing)syncNow({reason:'interval'});},60000);
 window.addEventListener('beforeunload',e=>{if(dirty&&tokenData){e.preventDefault();e.returnValue='';}});
 
 /* ================= Start ================= */
-buildChrome();refreshYears();go('dashboard');updateCloudUI();handleDropboxCallback();
+buildChrome();refreshYears();go('dashboard');updateCloudUI();
+handleDropboxCallback().finally(()=>{if(tokenData)syncNow({reason:'start'});});
 </script>
 </body>
 </html>
