@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026-12-11.5">
+<meta name="app-version" content="2026-12-11.6">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1F3D2E">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -261,6 +261,54 @@ tr:last-child td{border-bottom:0}
 .calcTable select.field{min-width:84px;padding-right:30px}
 .calcTable td:first-child{min-width:150px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:4px 0 18px}
+.kpis.c3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+.kpi .v.neg{color:var(--berry)}
+.kpi.main{background:var(--fir-soft);border-color:transparent}
+.stat .v.neg{color:#F3A99F}
+.step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--fir);color:var(--nog);font:400 15px/1 var(--display);margin-right:10px;vertical-align:2px}
+.calc-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:32px}
+.ch-main .l{font-size:13.5px;color:#BCCABF}
+.ch-main .v{font:400 clamp(34px,4vw,46px)/1.1 var(--display);color:var(--nog);margin-top:6px;white-space:nowrap}
+.ch-main .v.neg{color:#F3A99F}
+.bar{height:12px;border-radius:999px;background:rgba(255,255,255,.13);overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--nog);border-radius:999px;transition:width .4s}
+.bar.done span{background:#93C5A2}
+.ch-be p{margin:10px 0 0;color:#E4DDCA;font-size:14px;line-height:1.45}
+.cat-sums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.cat-sums div{background:var(--cream);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.cat-sums span{font-size:12.5px;color:var(--muted)}
+.cat-sums b{font:400 19px/1.2 var(--display);color:var(--fir)}
+.cat-sums .cs-total{background:var(--fir-soft);border-color:transparent}
+.ex-list{display:grid}
+.ex-row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid var(--line2);background:none;padding:11px 2px;text-align:left}
+.ex-row:first-child{border-top:0}
+.ex-main b{display:block;font-weight:650}
+.ex-main small{color:var(--muted);font-size:13px}
+.ex-amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ex-row:hover .ex-main b{text-decoration:underline}
+.calc-basis{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;margin:16px 0 4px}
+.calc-basis > label{width:220px}
+.calc-note{font-size:13px;margin:6px 0 0}
+.calc-perl{margin:10px 0 14px}
+.calc-perl b{color:var(--fir);font-size:16px}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.price-card{background:var(--cream);border:1px solid var(--line2);border-radius:16px;padding:14px 16px;display:grid;gap:10px;align-content:start}
+.pc-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pc-head h3{margin:0;font:400 20px var(--display)}
+.pc-price{display:grid;justify-items:end;gap:3px;font-size:12px;font-weight:650;color:var(--muted)}
+.euro{display:inline-flex;align-items:center;gap:6px;font-weight:650;color:var(--ink)}
+.pc-price .field{width:96px;font:400 20px/1 var(--display);text-align:right;color:var(--fir);min-height:46px}
+.pc-rows{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0;font-size:13.5px}
+.pc-rows dt{color:var(--muted);white-space:nowrap}
+.pc-rows .link-btn{display:block;margin-left:auto;padding:1px 0 0;font-size:12px}
+.pc-rows dd{margin:0;text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.pc-rows dd.neg{color:var(--berry)}
+.link-btn{border:0;background:none;color:var(--fir);text-decoration:underline;font-weight:650;font-size:12.5px;padding:0 0 0 8px}
+.pc-piece{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.pc-piece .field{width:88px;min-height:38px;padding:6px 8px;text-align:right}
+#cTable td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:650}
+.quick-chips .chip{min-height:34px;padding:5px 11px;font-size:13px}
 .kpi{background:var(--cream);border:1px solid var(--line2);border-radius:14px;padding:14px 16px}
 .kpi .l{font-size:12.5px;color:var(--muted);line-height:1.35}
 .kpi .v{font:400 23px/1.2 var(--display);margin-top:6px;overflow-wrap:anywhere;color:var(--fir)}
@@ -315,7 +363,7 @@ code{background:var(--line2);padding:1px 5px;border-radius:5px;font-size:.92em}
 
 /* ---------- Tablet ---------- */
 @media (max-width:1200px){
-  .hero{grid-template-columns:1fr;gap:26px}
+  .hero,.calc-hero{grid-template-columns:1fr;gap:22px}
   .hero-stats{grid-template-columns:repeat(3,minmax(0,1fr));border-left:0;padding-left:0;max-width:none;border-top:1px solid rgba(255,255,255,.12);padding-top:20px}
   .grid2{grid-template-columns:1fr}
   .order{grid-template-columns:44px minmax(0,1fr) 140px 100px 40px}
@@ -377,6 +425,10 @@ code{background:var(--line2);padding:1px 5px;border-radius:5px;font-size:.92em}
   .move{grid-template-columns:62px minmax(0,1fr) 40px;gap:8px}
 
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .kpis.c3{grid-template-columns:1fr}
+  .cat-sums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calc-basis > label{width:100%}
+  .ch-main .v{font-size:38px}
   .kpi{padding:12px}
   .kpi .v{font-size:20px}
   .export-panel{grid-template-columns:1fr}
@@ -511,12 +563,12 @@ function stats(y=year){const a=rows(y),sales=a.filter(x=>x.type==='Verkauf'),gif
  return {a,sales,gifts,revenue:sum(sales,x=>x.qty*x.unitPrice),paidRevenue:sum(sales.filter(x=>x.paid),x=>x.qty*x.unitPrice),unpaidRevenue:sum(sales.filter(x=>!x.paid),x=>x.qty*x.unitPrice),deliveredRevenue:sum(sales.filter(x=>x.delivered),x=>x.qty*x.unitPrice),openRevenue:sum(sales.filter(x=>!x.delivered),x=>x.qty*x.unitPrice),litres:sum(a,x=>x.qty*x.size),salesLitres:sum(sales,x=>x.qty*x.size),salesBottles:sum(sales,x=>x.qty),giftBottles:sum(gifts,x=>x.qty),open:a.filter(x=>!x.delivered).length};}
 function inventory(y=year){const c=db.costs[String(y)]||{},bottles=c.bottles||[],r=rows(y);
  return bottles.map(b=>{const a=r.filter(x=>Number(x.size)===Number(b.size)),reserved=sum(a.filter(x=>!x.delivered),x=>x.qty),delivered=sum(a.filter(x=>x.delivered),x=>x.qty),adjustments=(db.stockAdjustments||[]).filter(x=>Number(x.year)===Number(y)&&Number(x.size)===Number(b.size)).reduce((s,x)=>s+Number(x.delta),0),stocked=Number(b.count||0)+adjustments,onHand=stocked-delivered;return {...b,reserved,delivered,adjustments,stocked,onHand,available:onHand-reserved};});}
-function defaultPrice(size,y=year){const c=db.costs[String(y)];return Number(c?.planning?.packaging?.find(b=>Number(b.size)===Number(size))?.salePrice??c?.bottles?.find(b=>Number(b.size)===Number(size))?.salePrice??(Number(size)===1?20:Number(size)===.5?12:8))||0;}
+function defaultPrice(size,y=year){const c=db.costs[String(y)];return Number(c?.bottles?.find(b=>Number(b.size)===Number(size))?.salePrice??c?.planning?.packaging?.find(b=>Number(b.size)===Number(size))?.salePrice??(Number(size)===1?20:Number(size)===.5?12:8))||0;}
 function ensureBottles(y=year){const k=String(y);const c=db.costs[k]||(db.costs[k]={plannedLitres:0,ingredients:[],bottles:[]});if(!Array.isArray(c.bottles)||!c.bottles.length){c.bottles=SIZES.map(size=>({size,count:0,purchaseCost:0,salePrice:defaultPrice(size,y)}));c.updatedAt=Date.now();}return c;}
 const yearSizes=()=>{const b=db.costs[String(year)]?.bottles;return b&&b.length?b.map(x=>Number(x.size)):SIZES;};
 
 /* ================= Navigation ================= */
-const PAGES={dashboard:['Übersicht','Was offen ist und was noch im Lager steht.'],orders:['Verkäufe & Geschenke','Bestellungen eintragen und abhaken.'],stock:['Lager','Produktion, Reservierungen und freie Flaschen.'],recipe:['Rezept-Rechner','Zutaten für die gewünschte Menge.'],costs:['Kalkulation','Einkaufskosten und Verkaufspreise planen.'],settings:['Einstellungen','Dropbox, Excel-Export und Datensicherung.']};
+const PAGES={dashboard:['Übersicht','Was offen ist und was noch im Lager steht.'],orders:['Verkäufe & Geschenke','Bestellungen eintragen und abhaken.'],stock:['Lager','Produktion, Reservierungen und freie Flaschen.'],recipe:['Rezept-Rechner','Zutaten für die gewünschte Menge.'],costs:['Kalkulation','Ausgaben eintragen, Preise festlegen, Gewinn sehen.'],settings:['Einstellungen','Dropbox, Excel-Export und Datensicherung.']};
 const NAV=[['dashboard','home','Übersicht','Übersicht'],['orders','orders','Verkäufe & Geschenke','Verkäufe'],['stock','box','Lager','Lager'],['recipe','recipe','Rezept-Rechner','Rezept'],['costs','calc','Kalkulation',null],['settings','settings','Einstellungen',null]];
 function buildChrome(){
  document.getElementById('mainNav').innerHTML=NAV.map(([p,i,l])=>`<button type="button" data-go="${p}" onclick="go('${p}')">${ic(i)}<span>${l}</span></button>`).join('');
@@ -533,24 +585,24 @@ function go(p){closeModal();hideToast();page=p;document.body.dataset.page=p;
  document.title=PAGES[p][0]+' – Eierlikör';pendingRender=false;render();window.scrollTo(0,0);}
 document.getElementById('yearSelect').onchange=e=>{year=+e.target.value;render();};
 function refreshYears(){const el=document.getElementById('yearSelect');const years=Object.keys(db.costs||{}).map(Number).sort((a,b)=>b-a);el.innerHTML=years.map(y=>`<option value="${y}">${y}</option>`).join('');if(!years.includes(year))year=years[0]||new Date().getFullYear();el.value=year;}
-function addYear(){const available=Object.keys(db.costs||{}).map(Number);const next=Math.max(new Date().getFullYear()-1,...available)+1;if(db.costs[String(next)])return;const previous=db.costs[String(next-1)]||db.costs[String(Math.max(...available))]||{ingredients:[],bottles:[]};if(!confirm(`Neues Jahr ${next} anlegen?\n\nFlaschengrößen, Einkaufspreise und Zutaten werden als Vorlage übernommen. Bestellungen und Ausgangsbestände starten leer.`))return;db.costs[String(next)]={updatedAt:Date.now(),plannedLitres:0,ingredients:(previous.ingredients||[]).map(x=>({...x})),bottles:(previous.bottles||[]).map(b=>({...b,count:0}))};save();year=next;refreshYears();go('dashboard');toast(`Jahr ${next} angelegt`,'ok');}
+function addYear(){const available=Object.keys(db.costs||{}).map(Number);const next=Math.max(new Date().getFullYear()-1,...available)+1;if(db.costs[String(next)])return;const previous=db.costs[String(next-1)]||db.costs[String(Math.max(...available))]||{ingredients:[],bottles:[]};if(!confirm(`Neues Jahr ${next} anlegen?\n\nFlaschengrößen, Einkaufspreise und Zutaten werden als Vorlage übernommen. Bestellungen und Ausgangsbestände starten leer.`))return;db.costs[String(next)]={updatedAt:Date.now(),pricing:{markup:Number(previous.pricing?.markup)||2.5,litres:'',bottleCost:{...(previous.pricing?.bottleCost||{})},migrated:true},plannedLitres:0,ingredients:(previous.ingredients||[]).map(x=>({...x})),bottles:(previous.bottles||[]).map(b=>({...b,count:0}))};save();year=next;refreshYears();go('dashboard');toast(`Jahr ${next} angelegt`,'ok');}
 function render(){({dashboard:renderDashboard,orders:renderOrders,stock:renderStock,recipe:renderRecipe,costs:renderCosts,settings:renderSettings})[page]();}
 function openMore(){openModal(`<h2>Mehr</h2><div class="menu-list">
-<button type="button" onclick="go('costs')">${ic('calc')}<span><b>Kalkulation</b><small>Einkaufskosten und Verkaufspreise</small></span></button>
+<button type="button" onclick="go('costs')">${ic('calc')}<span><b>Kalkulation</b><small>Ausgaben, Verkaufspreise und Gewinn</small></span></button>
 <button type="button" onclick="go('settings')">${ic('settings')}<span><b>Einstellungen</b><small>Dropbox, Jahre, Datensicherung</small></span></button>
 <button type="button" onclick="closeModal();exportExcel()">${ic('table')}<span><b>Als Excel exportieren</b><small>Aktueller Stand als .xlsx-Datei</small></span></button>
 <button type="button" onclick="closeModal();downloadBackup()">${ic('download')}<span><b>Sicherung herunterladen</b><small>Kompletter Datenstand als Datei</small></span></button></div>`);}
 
 /* ================= Dialoge & Hinweise ================= */
 function openModal(html){hideToast();document.getElementById('modalRoot').innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div></div>`;document.body.classList.add('modal-open');}
-function closeModal(){const was=document.body.classList.contains('modal-open');document.getElementById('modalRoot').innerHTML='';document.body.classList.remove('modal-open');if(was&&pendingRender&&page!=='costs'){pendingRender=false;render();}}
+function closeModal(){const was=document.body.classList.contains('modal-open');document.getElementById('modalRoot').innerHTML='';document.body.classList.remove('modal-open');if(was&&pendingRender){pendingRender=false;render();}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('modalRoot').innerHTML)closeModal();});
 let toastTimer=null;
 function toast(msg,kind='info'){const el=document.getElementById('toast');el.textContent=msg;el.className='toast show '+kind;clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,kind==='ok'?2600:kind==='error'?10000:4200);}
 function hideToast(){document.getElementById('toast').classList.remove('show');}
 
 /* ================= Übersicht ================= */
-function renderDashboard(){const s=stats(),inv=inventory(),open=s.a.filter(o=>!o.delivered);
+function renderDashboard(){const s=stats(),inv=inventory(),open=s.a.filter(o=>!o.delivered),exTotal=sum(expensesFor(year),e=>e.amount);
  const openSorted=[...open].sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
  const hasStock=inv.some(b=>b.stocked>0||b.delivered>0||b.reserved>0);
  const shelf=inv.length&&hasStock?`<div class="shelf" style="grid-template-columns:repeat(${inv.length},auto)">${inv.map((b,i)=>`<div class="b-svg" style="grid-column:${i+1}">${bottleSVG(b.stocked>0?Math.max(0,b.available)/b.stocked:0,b.size)}</div>`).join('')}${inv.map((b,i)=>`<div class="b-lab" style="grid-column:${i+1}"><span class="num${b.available<0?' neg':''}">${fmt(b.available)}</span><span>${bottleLabel(b.size)} frei</span></div>`).join('')}</div>`
@@ -562,7 +614,7 @@ function renderDashboard(){const s=stats(),inv=inventory(),open=s.a.filter(o=>!o
   <div class="stat cash"><div class="v">${eur(s.paidRevenue)}</div><div class="l">Kassenstand (bezahlt)</div></div>
   <div class="stat"><div class="v">${eur(s.revenue)}</div><div class="l">Umsatz ${year}</div></div>
   <div class="stat"><div class="v">${eur(s.unpaidRevenue)}</div><div class="l">noch nicht bezahlt</div></div>
-  <div class="stat"><div class="v">${fmt(s.salesLitres)} Liter</div><div class="l">verkauft in ${s.sales.length} ${s.sales.length===1?'Verkauf':'Verkäufen'}</div></div>
+  ${exTotal?`<div class="stat"><div class="v${s.paidRevenue-exTotal<-0.004?' neg':''}">${signedEur(s.paidRevenue-exTotal)}</div><div class="l">Gewinn bisher (Kasse minus Ausgaben)</div></div>`:`<div class="stat"><div class="v">${fmt(s.salesLitres)} Liter</div><div class="l">verkauft in ${s.sales.length} ${s.sales.length===1?'Verkauf':'Verkäufen'}</div></div>`}
   <div class="stat"><div class="v">${fmt(s.giftBottles)}</div><div class="l">Flaschen verschenkt</div></div>
   <div class="stat"><div class="v">${s.open}</div><div class="l">${s.open===1?'Eintrag':'Einträge'} noch abzugeben</div></div>
  </div>
@@ -774,7 +826,7 @@ async function toggleWake(){try{if(wakeLock){await wakeLock.release();wakeLock=n
 function updateWakeBtn(){const b=document.getElementById('wakeBtn');if(!b)return;b.innerHTML=ic('phone')+(wakeLock?'Bildschirm bleibt an':'Bildschirm anlassen');b.classList.toggle('on-state',!!wakeLock);b.setAttribute('aria-pressed',String(!!wakeLock));}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')updateWakeBtn();});
 
-/* ================= Kalkulation (Rechenlogik unverändert übernommen) ================= */
+/* ================= Alte Kalkulation (nur noch zum Übernehmen der bisherigen Werte) ================= */
 const CALC_UNITS=['g','kg','ml','l','Stück'];
 function calcUnitBase(q,u){return Number(q||0)*({'g':1,'kg':1000,'ml':1,'l':1000,'Stück':1}[u]||1)}
 function calcUnitFamily(u){return u==='g'||u==='kg'?'weight':u==='ml'||u==='l'?'volume':'piece'}
@@ -793,54 +845,117 @@ function excelPlanForYear(y){
  p.excelPrefilled=true;return p;
 }
 function planIsBlank(p){return !p||(!Number(p.litres)&&!(p.ingredients||[]).some(x=>Number(x.packPrice)>0)&&!(p.other||[]).some(x=>Number(x.amount)>0)&&!(p.packaging||[]).some(x=>Number(x.plannedQty)>0||Number(x.packPrice)>0));}
-function planForYear(){const c=db.costs[String(year)]||(db.costs[String(year)]={ingredients:[],bottles:[],plannedLitres:0});
- const legacyPlan=c.planning;
- const oldAutoTemplate=legacyPlan&&EXCEL_COSTS[String(year)]&&!legacyPlan.excelPrefilled&&
-   !(legacyPlan.other||[]).length&&
-   (String(legacyPlan.sourceNote||'').includes('bisherigen Kalkulation')||
-     (!(legacyPlan.ingredients||[]).some(x=>Number(x.packPrice)>0)&&
-      (legacyPlan.packaging||[]).every(b=>Number(b.extrasPerBottle||0)===0)));
- if(!c.planning||planIsBlank(c.planning)||oldAutoTemplate){
-   c.planning=EXCEL_COSTS[String(year)]?excelPlanForYear(year):initialPlan();
-   if(!EXCEL_COSTS[String(year)]&&Number(c.plannedLitres)>0)c.planning.litres=Number(c.plannedLitres);
- }
- return c.planning;
-}
-function normIngredient(x){return String(x||'').toLowerCase().replace(/[^a-zäöüß]/g,'').replace(/vanillee/g,'vanille').replace(/kirschwasser/g,'kirschlikör').replace(/alkoholpreisproliter/g,'alkohol');}
-function normalizeCalcUnit(u){const x=String(u||'').trim().toLowerCase();return ({kilogramm:'kg',kg:'kg',gramm:'g',g:'g',liter:'l',l:'l',ml:'ml'})[x]||null;}
-function recipeQuantityFor(name,index,litres){const recipe=(db.recipe||[]);let r=recipe.find(x=>normIngredient(x.name)===normIngredient(name))||recipe[index];if(!r)return null;const unit=normalizeCalcUnit(r.unit);return {qty:Number((Number(r.qty||0)*litres/5).toFixed(4)),unit};}
-function importExistingYearCosts(){if(!EXCEL_COSTS[String(year)]){toast('Für dieses Jahr liegen keine historischen Excel-Werte vor.','error');return;}
- if(!confirm('Die aktuelle Kalkulation dieses Jahres durch die Originalwerte aus Excel ersetzen? Bereits eingetragene Kalkulationsänderungen gehen dabei verloren. Vorher bitte eine Sicherung herunterladen.'))return;
- db.costs[String(year)].planning=excelPlanForYear(year);db.costs[String(year)].updatedAt=Date.now();save();renderCosts();cloudMsg('Excel-Werte für '+year+' übernommen.','ok');}
-function calcAutoRecipe(){const litres=Number(document.getElementById('calcLitres')?.value)||0;document.querySelectorAll('.calcField[data-group="ingredients"]').forEach(el=>{if(el.dataset.field!=='usedQty')return;const i=Number(el.dataset.index),name=document.querySelector(`.calcField[data-group="ingredients"][data-index="${i}"][data-field="name"]`)?.value||'';const matched=recipeQuantityFor(name,i,litres);if(!matched)return;const unitEl=document.querySelector(`.calcField[data-group="ingredients"][data-index="${i}"][data-field="usedUnit"]`);el.value=matched.qty;if(unitEl)unitEl.value=matched.unit;});calcPreview();}
-function calcInput(value,field,index,group,type='number',step='.01'){return `<input class="field calcField" type="${type}" ${type==='number'?`min="0" step="${step}" inputmode="decimal"`:''} data-group="${group}" data-index="${index}" data-field="${field}" value="${esc(value??'')}" aria-label="${esc(field)}">`;}
-function calcUnitSelect(value,field,index,group){return `<select class="field calcField" data-group="${group}" data-index="${index}" data-field="${field}">${CALC_UNITS.map(u=>`<option ${u===value?'selected':''}>${u}</option>`).join('')}</select>`;}
-function calcReadDraft(){const p=structuredClone(planForYear());p.litres=Number(document.getElementById('calcLitres')?.value)||0;document.querySelectorAll('.calcField').forEach(el=>{const a=p[el.dataset.group],row=a?.[Number(el.dataset.index)];if(!row)return;row[el.dataset.field]=el.type==='number'?(el.value===''?'':Number(el.value)):el.value;});return p;}
-function calcNumbers(p,y=year){let ingredientCost=0,ingredientPurchases=0,issues=[];for(const x of p.ingredients){const pq=calcUnitBase(x.packQty,x.packUnit),uq=calcUnitBase(x.usedQty,x.usedUnit),price=Number(x.packPrice)||0;if(calcUnitFamily(x.packUnit)!==calcUnitFamily(x.usedUnit)){issues.push(`Einheiten bei ${x.name||'Zutat'} stimmen nicht überein`);continue;}if(uq>0&&pq<=0){issues.push(`Packungsmenge bei ${x.name||'Zutat'} fehlt`);continue;}if(pq>0){ingredientCost+=uq/pq*price;ingredientPurchases+=Math.ceil(uq/pq)*price;}}
-let packagingCost=0,packagingPurchases=0,plannedRevenue=0,plannedCount=0,plannedLitresFromBottles=0;for(const b of p.packaging){const qty=Number(b.plannedQty)||0,packQty=Number(b.packQty)||0,packPrice=Number(b.packPrice)||0,extra=Number(b.extrasPerBottle)||0;plannedCount+=qty;plannedLitresFromBottles+=qty*Number(b.size);plannedRevenue+=qty*(Number(b.salePrice)||0);if(qty>0&&packQty<=0){issues.push(`Packungsinhalt für ${bottleLabel(Number(b.size))} fehlt`);}else if(packQty>0){packagingCost+=qty/packQty*packPrice;packagingPurchases+=Math.ceil(qty/packQty)*packPrice;}packagingCost+=qty*extra;packagingPurchases+=qty*extra;}
-const otherCost=p.other.reduce((n,x)=>n+(Number(x.amount)||0),0),totalCost=ingredientCost+packagingCost+otherCost,litres=Number(p.litres)||0;const liquidPerL=litres?ingredientCost/litres:0,overheadPerBottle=plannedCount?otherCost/plannedCount:0;
-const unitCosts=Object.fromEntries(p.packaging.map(b=>[String(b.size),Number(b.size)*liquidPerL+(Number(b.packQty)>0?(Number(b.packPrice)||0)/Number(b.packQty):0)+(Number(b.extrasPerBottle)||0)+overheadPerBottle]));
-const sales=rows(y).filter(o=>o.type==='Verkauf'),gifts=rows(y).filter(o=>o.type==='Geschenk'),deliveredSales=sales.filter(o=>o.delivered),deliveredGifts=gifts.filter(o=>o.delivered);const realizedRevenue=deliveredSales.reduce((n,o)=>n+(Number(o.qty)||0)*(Number(o.unitPrice)||0),0),realizedCost=[...deliveredSales,...deliveredGifts].reduce((n,o)=>n+(Number(o.qty)||0)*(unitCosts[String(o.size)]||0),0),reservedRevenue=sales.filter(o=>!o.delivered).reduce((n,o)=>n+(Number(o.qty)||0)*(Number(o.unitPrice)||0),0);const giftCount=gifts.reduce((n,o)=>n+(Number(o.qty)||0),0);return {ingredientCost,ingredientPurchases,packagingCost,packagingPurchases,otherCost,totalCost,plannedRevenue,plannedCount,plannedLitresFromBottles,unitCosts,liquidPerL,overheadPerBottle,realizedRevenue,realizedCost,realizedProfit:realizedRevenue-realizedCost,reservedRevenue,giftCount,issues};}
-const kpi=(l,v)=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div></div>`;
-function renderCosts(){const p=planForYear();document.getElementById('costs').innerHTML=`
-<div class="panel"><div class="panel-head"><h2>Jahreskalkulation ${year}</h2><button class="btn" type="button" onclick="saveCosts()">${ic('check')}Kalkulation übernehmen</button></div>
-<p class="muted">Für 2023–2026 sind die Werte aus eurer Excel-Liste vorausgefüllt, solange noch keine eigene Kalkulation gespeichert ist. Neue Jahre beginnen leer. Die Ergebnisse rechnen sich beim Tippen neu; „Kalkulation übernehmen“ speichert sie, danach oben in Dropbox speichern.</p>
-<div class="set-row" style="align-items:flex-end"><label class="lbl" style="min-width:220px">Geplante Eierlikörmenge in Litern<input id="calcLitres" class="field" type="number" inputmode="decimal" min="0" step=".1" value="${esc(p.litres)}"></label><button type="button" class="btn soft" onclick="calcAutoRecipe()">${ic('reset')}Zutaten aus Rezept berechnen</button><button type="button" class="btn ghost" onclick="importExistingYearCosts()">Excel-Werte erneut übernehmen</button></div>
-<p class="footnote">Die Zutatenmengen werden aus dem Rezept für 5 Liter hochgerechnet. Einkaufspreise und Packungsgrößen könnt ihr bearbeiten, die geplanten Flaschen gebt ihr separat an.</p></div>
-<div class="panel"><div class="panel-head"><h2>Zutaten einkaufen</h2><button class="btn soft small" type="button" onclick="calcAdd('ingredients')">${ic('plus')}Zutat</button></div><p class="muted">Beispiel: Sahne, Packung 1 l, Packungspreis 2,49 €, verwendet 0,8 l. Zu den Herstellungskosten zählt nur die verbrauchte Menge; der nötige Packungskauf wird separat angezeigt.</p><div class="tableScroll"><table class="calcTable"><thead><tr><th>Zutat</th><th>Packungsmenge</th><th>Einheit</th><th>Preis je Packung (€)</th><th>Verwendet</th><th>Einheit</th><th></th></tr></thead><tbody>${p.ingredients.map((x,i)=>`<tr><td>${calcInput(x.name,'name',i,'ingredients','text')}</td><td>${calcInput(x.packQty,'packQty',i,'ingredients')}</td><td>${calcUnitSelect(x.packUnit,'packUnit',i,'ingredients')}</td><td>${calcInput(x.packPrice,'packPrice',i,'ingredients')}</td><td>${calcInput(x.usedQty,'usedQty',i,'ingredients')}</td><td>${calcUnitSelect(x.usedUnit,'usedUnit',i,'ingredients')}</td><td><button class="icon-btn" type="button" onclick="calcRemove('ingredients',${i})" aria-label="Zutat entfernen">${ic('trash')}</button></td></tr>`).join('')}</tbody></table></div></div>
-<div class="panel"><div class="panel-head"><h2>Flaschen &amp; Verpackung</h2></div><p class="muted">Tragt ein, wie viele Flaschen ihr abfüllen wollt. Der Packungspreis gilt für eine Packung leerer Flaschen; Deckel, Etikett usw. kommen als Zusatzkosten pro Flasche dazu.</p><div class="tableScroll"><table class="calcTable"><thead><tr><th>Größe</th><th>Geplante Stück</th><th>Stück je Einkaufspackung</th><th>Packungspreis (€)</th><th>Deckel/Etikett je Stück (€)</th><th>Verkaufspreis (€)</th></tr></thead><tbody>${p.packaging.map((b,i)=>`<tr><td><b>${bottleLabel(Number(b.size))}</b></td><td>${calcInput(b.plannedQty,'plannedQty',i,'packaging','number','1')}</td><td>${calcInput(b.packQty,'packQty',i,'packaging','number','1')}</td><td>${calcInput(b.packPrice,'packPrice',i,'packaging')}</td><td>${calcInput(b.extrasPerBottle,'extrasPerBottle',i,'packaging')}</td><td>${calcInput(b.salePrice,'salePrice',i,'packaging')}</td></tr>`).join('')}</tbody></table></div></div>
-<div class="panel"><div class="panel-head"><h2>Weitere Kosten</h2><button class="btn soft small" type="button" onclick="calcAdd('other')">${ic('plus')}Kostenposition</button></div><p class="muted">Zum Beispiel Strom, Transport oder sonstige Ausgaben für die Jahresproduktion.</p>${p.other.length?`<div class="tableScroll"><table class="calcTable" style="min-width:460px"><thead><tr><th>Beschreibung</th><th>Gesamtkosten (€)</th><th></th></tr></thead><tbody>${p.other.map((x,i)=>`<tr><td>${calcInput(x.name,'name',i,'other','text')}</td><td>${calcInput(x.amount,'amount',i,'other')}</td><td><button class="icon-btn" type="button" onclick="calcRemove('other',${i})" aria-label="Kostenposition entfernen">${ic('trash')}</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Noch keine weiteren Kosten erfasst.</p>'}</div>
-<div class="panel"><h2>Kosten &amp; Verkaufspreise</h2><div id="calcResults" aria-live="polite" style="margin-top:14px"></div></div>
-<div class="panel"><h2>Geplant und tatsächlich abgegeben</h2><p class="muted" style="margin-top:8px">Die tatsächliche Auswertung nutzt eure Verkaufsliste. Als „tatsächlich“ gelten <b>abgegebene</b> Flaschen, nicht nachgewiesene Zahlungen. Der Gewinn ist eine <b>Schätzung auf Basis der kalkulierten Stückkosten</b>, keine Buchhaltung oder Steuerabrechnung.</p><div id="calcActual" aria-live="polite"></div><div class="notice">Die Kalkulation wird für jedes Jahr separat gespeichert. Änderungen an Verkaufspreisen gelten für neue Bestellungen, nicht rückwirkend für bestehende Einträge.</div></div>`;
- document.querySelectorAll('.calcField').forEach(el=>{el.addEventListener('input',calcPreview);el.addEventListener('change',calcPreview)});document.getElementById('calcLitres').addEventListener('input',calcAutoRecipe);calcPreview();}
-function calcPreview(){const p=calcReadDraft(),n=calcNumbers(p),litres=Number(p.litres)||0;const msg=n.issues.length?`<div class="notice">Bitte prüfen: ${n.issues.map(esc).join('; ')}. Unvollständige Positionen werden nicht voll berechnet.</div>`:'';
- document.getElementById('calcResults').innerHTML=`<div class="kpis">${kpi('Zutatenverbrauch',eur(n.ingredientCost))}${kpi('Herstellungskosten gesamt',eur(n.totalCost))}${kpi('Flüssigkeit je Liter',litres?eur(n.liquidPerL):'–')}${kpi('Kosten je fertigem Liter',n.plannedLitresFromBottles?eur(n.totalCost/n.plannedLitresFromBottles):'–')}</div><div class="tableScroll"><table><thead><tr><th>Kostenübersicht</th><th style="text-align:right">Betrag</th></tr></thead><tbody><tr><td>Verwendete Zutaten</td><td style="text-align:right">${eur(n.ingredientCost)}</td></tr><tr><td>Verpackung inkl. Etiketten</td><td style="text-align:right">${eur(n.packagingCost)}</td></tr><tr><td>Weitere Kosten</td><td style="text-align:right">${eur(n.otherCost)}</td></tr><tr><td><b>Gesamte Herstellungskosten</b></td><td style="text-align:right"><b>${eur(n.totalCost)}</b></td></tr><tr><td>Geschätzte Einkaufsausgaben (ganze Packungen)</td><td style="text-align:right">${eur(n.ingredientPurchases+n.packagingPurchases)}</td></tr></tbody></table></div><h3>Kosten und Preisvorschläge pro Flasche</h3><div class="tableScroll"><table style="min-width:520px"><thead><tr><th>Größe</th><th>Stückkosten</th><th>Faktor 2,5</th><th>Faktor 3</th><th>Euer Verkaufspreis</th></tr></thead><tbody>${p.packaging.map(b=>{const c=n.unitCosts[String(b.size)]||0;return `<tr><td><b>${bottleLabel(Number(b.size))}</b></td><td>${litres?eur(c):'–'}</td><td>${litres?eur(c*2.5):'–'}</td><td>${litres?eur(c*3):'–'}</td><td><input class="field calcSalePrice" type="number" inputmode="decimal" min="0" step="0.01" data-size="${b.size}" value="${esc(b.salePrice)}" aria-label="Verkaufspreis ${bottleLabel(Number(b.size))}" style="max-width:120px"></td></tr>`}).join('')}</tbody></table></div>${msg}<p class="footnote">Die Stückkosten enthalten Flüssigkeit, leere Flasche, Zusatzkosten und anteilige sonstige Kosten. Für belastbare Werte müssen geplante Literzahl und Flaschenanzahl zusammenpassen. Abfüllmenge laut Flaschenplanung: ${fmt(n.plannedLitresFromBottles)} Liter. Übernommene historische Einkaufspreise bitte prüfen.</p>`;
- document.querySelectorAll('.calcSalePrice').forEach(input=>input.addEventListener('change',()=>{const src=[...document.querySelectorAll('.calcField[data-group="packaging"][data-field="salePrice"]')].find(el=>Number(p.packaging[Number(el.dataset.index)]?.size)===Number(input.dataset.size));if(src){src.value=input.value;calcPreview();}}));
- const plannedProfit=n.plannedRevenue-n.totalCost;
- document.getElementById('calcActual').innerHTML=`<div class="kpis">${kpi('Geplanter Umsatz (alle Flaschen verkauft)',eur(n.plannedRevenue))}${kpi('Geplanter Gewinn',eur(plannedProfit))}${kpi('Umsatz abgegebener Verkäufe',eur(n.realizedRevenue))}${kpi('Geschätzter Gewinn inkl. Geschenk-Kosten',litres?eur(n.realizedProfit):'–')}</div><div class="tableScroll"><table><tbody><tr><td>Offene Verkaufsbestellungen (noch nicht abgegeben)</td><td style="text-align:right">${eur(n.reservedRevenue)}</td></tr><tr><td>Geschenke in der Verkaufsliste (alle Status)</td><td style="text-align:right">${fmt(n.giftCount)} Flaschen</td></tr><tr><td>Geschätzte Kosten aller abgegebenen Verkäufe und Geschenke</td><td style="text-align:right">${litres?eur(n.realizedCost):'–'}</td></tr></tbody></table></div><p class="footnote">Die geplante Rechnung nimmt an, dass alle geplanten Flaschen verkauft werden. Geschenke fließen in die geschätzten Kosten ein; offene Bestellungen sind noch kein erzielter Umsatz.</p>`;}
-function calcAdd(group){const p=calcReadDraft();p[group].push(group==='ingredients'?{name:'',packQty:'',packUnit:'g',packPrice:'',usedQty:'',usedUnit:'g'}:{name:'',amount:''});db.costs[String(year)].planning=p;renderCosts();}
-function calcRemove(group,index){const p=calcReadDraft();p[group].splice(index,1);db.costs[String(year)].planning=p;renderCosts();}
-function saveCosts(){const p=calcReadDraft(),n=calcNumbers(p);if(n.issues.length){alert('Bitte zuerst fehlende oder unpassende Packungsmengen/Einheiten korrigieren:\n'+n.issues.join('\n'));return;}if(p.litres<=0){toast('Bitte die geplante Eierlikörmenge in Litern eingeben.','error');return;}if(p.packaging.some(b=>Number(b.plannedQty)<0||!Number.isInteger(Number(b.plannedQty)))){toast('Flaschenanzahlen müssen ganze, nicht negative Zahlen sein.','error');return;}const filled=p.packaging.reduce((a,b)=>a+Number(b.size)*Number(b.plannedQty||0),0);if(filled>p.litres+.01&&!confirm('Die geplante Abfüllmenge ist größer als die geplante Eierlikörmenge. Trotzdem speichern?'))return;db.costs[String(year)].planning=p;db.costs[String(year)].updatedAt=Date.now();for(const b of p.packaging){const old=db.costs[String(year)].bottles?.find(x=>Number(x.size)===Number(b.size));if(old)old.salePrice=Number(b.salePrice)||0;}save();renderCosts();toast('Kalkulation übernommen','ok');}
+/* ================= Kalkulation: 1 Ausgaben → 2 Verkaufspreis → 3 Gewinn =================
+   Ausgaben liegen als eigene Liste in db.expenses (wird pro Eintrag mit Dropbox abgeglichen).
+   Preis-Einstellungen je Saison in db.costs[Jahr].pricing, Verkaufspreise in db.costs[Jahr].bottles. */
+const CATS={zutaten:'Zutaten',flaschen:'Flaschen & Co.',sonstiges:'Sonstiges'};
+const QUICK=[['Eier / Eigelb','zutaten'],['Alkohol 96 %','zutaten'],['Sahne','zutaten'],['Dosenmilch','zutaten'],['Puderzucker','zutaten'],['Vanillezucker','zutaten'],['Kirschlikör','zutaten'],['Flaschen','flaschen'],['Etiketten','flaschen'],['Deckel','flaschen'],['Strom','sonstiges'],['Transport','sonstiges']];
+const MARKUPS=[2,2.5,3,3.5];
+function guessCat(name){const n=String(name||'').toLowerCase();return /alkohol|eigelb|eier|^ei\b|sahne|milch|zucker|likör|vanille|rum\b|zimt/.test(n)?'zutaten':/flasch|etikett|deckel|becher|karton|verpack|korken|schleife|tüte|band/.test(n)?'flaschen':'sonstiges';}
+const yearExpenses=(y=year)=>(db.expenses||[]).filter(e=>Number(e.year)===Number(y));
+function legacyPlan(y){const c=db.costs[String(y)];if(c?.planning&&!planIsBlank(c.planning))return c.planning;return EXCEL_COSTS[String(y)]?excelPlanForYear(y):null;}
+/* Bisherige Kalkulation (auch Excel-Werte) als Ausgaben-Einträge – mit festen IDs, damit nichts doppelt entsteht. */
+function legacyData(y){const p=legacyPlan(y),bottleCost={},out=[];if(!p)return {expenses:out,pricing:{markup:2.5,litres:'',bottleCost}};let i=0;
+ const add=(name,cat,amount)=>{amount=Math.round((Number(amount)||0)*100)/100;if(amount>0)out.push({id:`mig-${y}-${i}`,year:Number(y),date:'',name,cat,amount,legacy:true,updatedAt:1});i++;};
+ for(const x of p.ingredients||[]){const pq=calcUnitBase(x.packQty,x.packUnit),uq=calcUnitBase(x.usedQty,x.usedUnit),ok=pq>0&&uq>0&&calcUnitFamily(x.packUnit)===calcUnitFamily(x.usedUnit);add(`${x.name||'Zutat'}${x.usedQty?` (${fmt(x.usedQty)} ${x.usedUnit})`:''}`,'zutaten',ok?uq/pq*(Number(x.packPrice)||0):0);}
+ for(const b of p.packaging||[]){const q=Number(b.plannedQty)||0,piece=Number(b.packQty)>0?(Number(b.packPrice)||0)/Number(b.packQty):0,extra=Number(b.extrasPerBottle)||0;add(`Flaschen ${bottleLabel(b.size)} (${fmt(q)} Stück)`,'flaschen',q*piece);add(`Deckel & Etiketten ${bottleLabel(b.size)} (${fmt(q)} Stück)`,'flaschen',q*extra);if(q&&piece+extra>0)bottleCost[String(Number(b.size))]=Math.round((piece+extra)*100)/100;}
+ for(const x of p.other||[])add(x.name||'Sonstiges',guessCat(x.name),x.amount);
+ return {expenses:out,pricing:{markup:2.5,litres:Number(p.litres)||'',bottleCost}};}
+function expensesFor(y=year){const real=yearExpenses(y);return real.length||db.costs[String(y)]?.pricing?.migrated?real:legacyData(y).expenses;}
+function pricingFor(y=year){return db.costs[String(y)]?.pricing||legacyData(y).pricing;}
+function migrateLegacy(y){const c=db.costs[String(y)];if(!c||c.pricing?.migrated)return false;const L=legacyData(y),gone=new Set(db.deleted?.expenses||[]);db.expenses||=[];
+ if(!yearExpenses(y).length)db.expenses.push(...L.expenses.filter(e=>!gone.has(e.id)));c.pricing={...L.pricing,...(c.pricing||{}),migrated:true};return true;}
+function seasonCalc(y=year){const c=db.costs[String(y)]||{},pr=pricingFor(y),ex=expensesFor(y);
+ const t=cat=>sum(ex.filter(e=>(CATS[e.cat]?e.cat:'sonstiges')===cat),e=>e.amount),zut=t('zutaten'),fl=t('flaschen'),son=t('sonstiges'),total=zut+fl+son;
+ const inv=inventory(y),lagerLitres=sum(inv,b=>Math.max(0,b.stocked)*Number(b.size)),manual=Number(pr.litres)>0,litres=manual?Number(pr.litres):lagerLitres;
+ const pc=s=>Number(pr.bottleCost?.[String(Number(s))])||0,pieceSet=(c.bottles||[]).some(b=>pc(b.size)>0);
+ const perLitre=litres>0?(zut+son+(pieceSet?0:fl))/litres:0,markup=Number(pr.markup)||2.5,prevC=db.costs[String(Number(y)-1)];
+ const sizes=(c.bottles||[]).map(b=>{const size=Number(b.size),piece=pieceSet?pc(size):0,cost=perLitre*size+piece,price=Number(b.salePrice)||0;return {size,piece,cost,suggest:litres>0&&cost>0?Math.ceil(cost*markup*2-1e-9)/2:0,price,prev:prevC?.bottles?.find(x=>Number(x.size)===size)?.salePrice,gain:price-cost};});
+ const s=stats(y),avail=inv.map(b=>({size:Number(b.size),n:Math.max(0,b.available),price:Number(b.salePrice)||0})),stockValue=sum(avail,a=>a.n*a.price);
+ return {ex,zut,fl,son,total,litres,lagerLitres,manual,perLitre,markup,pieceSet,sizes,s,avail,stockValue,availBottles:sum(avail,a=>a.n),cashProfit:s.paidRevenue-total,allProfit:s.revenue-total,forecast:s.revenue+stockValue-total};}
+function breakEven(k){if(!k.total)return {pct:0,text:'Tragt zuerst eure Ausgaben ein. Dann seht ihr hier, ab wann ihr im Plus seid.'};
+ const rest=k.total-k.s.paidRevenue,pct=Math.max(0,Math.min(100,k.s.paidRevenue/k.total*100));
+ if(rest<=0)return {pct:100,done:true,text:'Die Ausgaben sind wieder drin. Alles, was jetzt noch reinkommt, ist Gewinn.'};
+ const opts=k.sizes.filter(x=>x.price>0).sort((a,b)=>a.size-b.size).map(x=>`${fmt(Math.ceil(rest/x.price-1e-9))} × ${bottleLabel(x.size)}`);
+ return {pct,text:`Noch ${eur(rest)}, bis die Ausgaben drin sind${opts.length?` – zum Beispiel noch ${opts.join(' oder ')} verkaufen und kassieren`:''}.${k.s.unpaidRevenue>=rest?' Mit den noch offenen Zahlungen wäre es geschafft.':''}`};}
+const signedEur=v=>(v>0.004?'+':'')+eur(v);
+const kpiC=(l,v,sub,main)=>`<div class="kpi${main?' main':''}"><div class="l">${l}</div><div class="v${v<-0.004?' neg':''}">${signedEur(v)}</div><div class="s">${sub}</div></div>`;
+function expenseRow(e){return `<button type="button" class="ex-row" data-id="${esc(e.id)}" onclick="openExpense(this.dataset.id)"><span class="ex-main"><b>${esc(e.name||'Ohne Bezeichnung')}</b><small>${CATS[e.cat]||'Sonstiges'}${e.date?`, ${dShort(e.date)}`:''}</small></span><span class="ex-amt">${eur(e.amount)}</span></button>`;}
+function renderCosts(){const key=String(year),snap=JSON.stringify(db.costs[key]||null);ensureBottles(year);const mig=migrateLegacy(year);if(mig||JSON.stringify(db.costs[key]||null)!==snap)save();
+ const pr=pricingFor(),k=seasonCalc(),ex=[...k.ex].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0));
+ document.getElementById('costs').innerHTML=`
+<section class="hero calc-hero" aria-label="Gewinn ${year}">
+ <div class="ch-main"><div class="l">Gewinn bisher ${year} (Kasse minus Ausgaben)</div><div class="v" id="cProfit"></div></div>
+ <div class="ch-be"><div class="bar" role="img" aria-label="Anteil der Ausgaben, der schon wieder eingenommen ist"><span id="cBar"></span></div><p id="cBE"></p></div>
+</section>
+<div class="panel"><div class="panel-head"><h2><span class="step">1</span>Ausgaben</h2><button class="btn nog" type="button" onclick="openExpense()">${ic('plus')}Ausgabe eintragen</button></div>
+ <div class="cat-sums"><div><span>Zutaten</span><b>${eur(k.zut)}</b></div><div><span>Flaschen &amp; Co.</span><b>${eur(k.fl)}</b></div><div><span>Sonstiges</span><b>${eur(k.son)}</b></div><div class="cs-total"><span>Summe</span><b>${eur(k.total)}</b></div></div>
+ ${ex.length?`<div class="ex-list">${ex.map(expenseRow).join('')}</div>`:`<div class="empty"><p>Noch keine Ausgaben für ${year}. Tragt jeden Einkauf ein: Zutaten, Flaschen, Etiketten – alles, was Geld gekostet hat.</p></div>`}
+ ${ex.some(e=>e.legacy)?'<p class="footnote">Einträge ohne Datum stammen aus eurer bisherigen Kalkulation bzw. Excel-Liste. Bitte einmal prüfen – antippen zum Ändern oder Löschen.</p>':''}
+</div>
+<div class="panel"><h2><span class="step">2</span>Verkaufspreis</h2>
+ <div class="calc-basis">
+  <label class="lbl">Menge diese Saison (Liter)<input id="cLitres" class="field" type="number" inputmode="decimal" min="0" step="0.5" value="${esc(pr.litres??'')}" placeholder="${k.lagerLitres?fmt(k.lagerLitres):'z. B. 80'}"></label>
+  <div class="lbl"><span>Aufschlag auf die Kosten</span><div class="seg" role="group" aria-label="Aufschlag" id="cMarkup">${MARKUPS.map(m=>`<button type="button" data-m="${m}" class="${k.markup===m?'on':''}" aria-pressed="${k.markup===m}" onclick="setMarkup(${m})">× ${fmt(m)}</button>`).join('')}</div></div>
+ </div>
+ <p class="muted calc-note" id="cLitresHint"></p>
+ <p class="calc-perl">Kosten je Liter Eierlikör: <b id="cPerLitre"></b></p>
+ <div class="price-grid">${k.sizes.map(x=>`<div class="price-card" data-size="${x.size}">
+  <div class="pc-head"><h3>${bottleLabel(x.size)}</h3><label class="pc-price"><span>Euer Preis</span><span class="euro"><input class="field cPrice" data-size="${x.size}" type="number" inputmode="decimal" min="0" step="0.5" value="${x.price?Number(x.price).toFixed(2):''}" aria-label="Euer Verkaufspreis ${bottleLabel(x.size)}">€</span></label></div>
+  <dl class="pc-rows"><dt>Kosten je Flasche</dt><dd class="cCost"></dd><dt>Vorschlag (× <span class="cMk"></span>)</dt><dd><span class="cSuggest"></span><button type="button" class="link-btn" onclick="takeSuggest(${x.size})">übernehmen</button></dd><dt>Letztes Jahr</dt><dd>${x.prev!=null?eur(x.prev):'–'}</dd><dt>Gewinn je Flasche</dt><dd class="cGain"></dd></dl>
+  <label class="pc-piece"><span>Leere Flasche inkl. Deckel &amp; Etikett</span><span class="euro"><input class="field cPiece" data-size="${x.size}" type="number" inputmode="decimal" min="0" step="0.05" value="${esc(pr.bottleCost?.[String(x.size)]??'')}" placeholder="0,00" aria-label="Kosten leere Flasche ${bottleLabel(x.size)}">€</span></label>
+ </div>`).join('')}</div>
+ <div class="btn-row" style="margin-top:14px"><button type="button" class="btn soft" onclick="takeSuggest()">${ic('check')}Alle Vorschläge übernehmen</button></div>
+ <p class="footnote">Kosten je Flasche = Kosten je Liter × Flaschengröße + leere Flasche. Tragt ihr den Preis einer leeren Flasche ein, rechnet die App ihn je Größe genau ein; sonst werden die Ausgaben für Flaschen nach Litern verteilt. Euer Preis gilt für neue Bestellungen, bestehende behalten ihren Preis.</p>
+</div>
+<div class="panel"><h2><span class="step">3</span>Gewinn</h2>
+ <div class="kpis c3" id="cKpis"></div>
+ <div class="tableScroll"><table id="cTable"></table></div>
+ <p class="footnote">Verschenkte Flaschen bringen nichts ein, ihre Kosten stecken in den Ausgaben. Das ist eine einfache Überschussrechnung, keine Buchhaltung.</p>
+</div>`;
+ document.getElementById('cLitres').addEventListener('input',e=>{pricingOf().litres=e.target.value===''?'':Number(e.target.value);touchCalc();});
+ document.querySelectorAll('.cPiece').forEach(el=>el.addEventListener('input',()=>{const p=pricingOf();p.bottleCost={...(p.bottleCost||{}),[el.dataset.size]:el.value===''?'':Number(el.value)};touchCalc();}));
+ document.querySelectorAll('.cPrice').forEach(el=>el.addEventListener('input',()=>setSalePrice(Number(el.dataset.size),el.value===''?0:Number(el.value))));
+ updateCalcOutputs();}
+function updateCalcOutputs(){if(!document.getElementById('cProfit'))return;const k=seasonCalc(),be=breakEven(k);
+ const pv=document.getElementById('cProfit');pv.textContent=signedEur(k.cashProfit);pv.classList.toggle('neg',k.cashProfit<-0.004);
+ const bar=document.getElementById('cBar');bar.style.width=be.pct.toFixed(1)+'%';bar.parentElement.classList.toggle('done',!!be.done);document.getElementById('cBE').textContent=be.text;
+ document.getElementById('cPerLitre').textContent=k.litres?eur(k.perLitre):'– (bitte Menge eintragen)';
+ document.getElementById('cLitresHint').textContent=k.manual?(k.lagerLitres?`Laut Lager sind diese Saison bisher ${fmt(k.lagerLitres)} Liter abgefüllt.`:''):k.lagerLitres?`Leer lassen = die ${fmt(k.lagerLitres)} Liter aus dem Lager werden verwendet. Plant ihr mehr, tragt die geplante Menge ein.`:'Noch keine Flaschen im Lager: Tragt die geplante Menge ein, damit die App Preise vorschlagen kann.';
+ for(const x of k.sizes){const card=document.querySelector(`.price-card[data-size="${x.size}"]`);if(!card)continue;card.querySelector('.cCost').textContent=k.litres?eur(x.cost):'–';card.querySelector('.cSuggest').textContent=x.suggest?eur(x.suggest):'–';card.querySelector('.cMk').textContent=fmt(k.markup);const g=card.querySelector('.cGain');g.textContent=k.litres&&x.price?eur(x.gain):'–';g.classList.toggle('neg',!!(k.litres&&x.price&&x.gain<0));}
+ document.querySelectorAll('#cMarkup button').forEach(b=>{const on=Number(b.dataset.m)===k.markup;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+ document.getElementById('cKpis').innerHTML=kpiC('Gewinn in der Kasse',k.cashProfit,'bezahlte Verkäufe minus Ausgaben',true)+kpiC('Wenn alle offenen zahlen',k.allProfit,`dazu ${eur(k.s.unpaidRevenue)} noch nicht bezahlt`)+kpiC('Wenn alles verkauft ist',k.forecast,`dazu ${fmt(k.availBottles)} freie Flaschen im Lager`);
+ const freeTxt=k.avail.filter(a=>a.n).map(a=>`${fmt(a.n)} × ${bottleLabel(a.size)}`).join(', ')||'keine';
+ document.getElementById('cTable').innerHTML=`<tbody><tr><td>Ausgaben</td><td class="num">−${eur(k.total)}</td></tr><tr><td>Einnahmen, bezahlt</td><td class="num">+${eur(k.s.paidRevenue)}</td></tr><tr><td>Verkauft, noch nicht bezahlt</td><td class="num">+${eur(k.s.unpaidRevenue)}</td></tr><tr><td>Freie Flaschen im Lager (${freeTxt})</td><td class="num">≈ +${eur(k.stockValue)}</td></tr><tr><td>Verschenkt</td><td class="num">${fmt(k.s.giftBottles)} Flaschen</td></tr></tbody>`;}
+function pricingOf(){const c=ensureBottles(year);c.pricing||={markup:2.5,litres:'',bottleCost:{},migrated:true};return c.pricing;}
+let calcSaveTimer=null;
+function touchCalc(){db.costs[String(year)].updatedAt=Date.now();updateCalcOutputs();clearTimeout(calcSaveTimer);calcSaveTimer=setTimeout(save,700);}
+function setMarkup(m){pricingOf().markup=m;touchCalc();}
+function setSalePrice(size,price){const c=ensureBottles(year),b=c.bottles.find(x=>Number(x.size)===Number(size));if(b)b.salePrice=price;const pb=c.planning?.packaging?.find(x=>Number(x.size)===Number(size));if(pb)pb.salePrice=price;touchCalc();}
+function takeSuggest(size){const k=seasonCalc();let n=0;for(const x of k.sizes){if(size!=null&&x.size!==size)continue;if(!x.suggest)continue;setSalePrice(x.size,x.suggest);const el=document.querySelector(`.cPrice[data-size="${x.size}"]`);if(el)el.value=Number(x.suggest).toFixed(2);n++;}
+ toast(n?(size!=null?'Vorschlag übernommen':'Vorschläge übernommen'):'Noch kein Vorschlag: Bitte zuerst Ausgaben und Menge eintragen.',n?'ok':'info');}
+function openExpense(id){const e=id?(db.expenses||[]).find(x=>String(x.id)===String(id)):null,cat=e?.cat||'zutaten';
+ openModal(`<h2>${e?'Ausgabe bearbeiten':'Neue Ausgabe'}</h2>
+<div class="form">
+ ${e?'':`<div class="wide chips quick-chips" aria-label="Schnellauswahl">${QUICK.map(([n,c])=>`<button type="button" class="chip" data-n="${esc(n)}" data-c="${c}">${esc(n)}</button>`).join('')}</div>`}
+ <label class="lbl wide">Was wurde gekauft?<input id="exName" class="field" value="${esc(e?.name||'')}" placeholder="z. B. Eier (720 Stück)" autocomplete="off"></label>
+ <label class="lbl">Betrag (€)<input id="exAmount" class="field" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(e?.amount??'')}"></label>
+ <label class="lbl">Datum<input id="exDate" class="field" type="date" value="${esc(e?e.date||'':localISODate())}"></label>
+ <div class="wide lbl"><span>Art</span><div class="seg seg-full" role="radiogroup" aria-label="Art der Ausgabe">${Object.entries(CATS).map(([key,l])=>`<label><input type="radio" name="exCat" value="${key}"${key===cat?' checked':''}><span>${l}</span></label>`).join('')}</div></div>
+</div>
+<div class="modal-actions">${e?`<button class="btn danger del" type="button" data-id="${esc(e.id)}" onclick="deleteExpense(this.dataset.id)">${ic('trash')}Löschen</button>`:''}<button class="btn ghost" type="button" onclick="closeModal()">Abbrechen</button><button class="btn" type="button" data-id="${esc(e?.id??'')}" onclick="saveExpense(this.dataset.id)">${e?'Änderungen übernehmen':'Ausgabe eintragen'}</button></div>`);
+ let catTouched=!!e;const setCat=c=>{const r=document.querySelector(`input[name=exCat][value="${c}"]`);if(r)r.checked=true;};
+ document.querySelectorAll('input[name=exCat]').forEach(r=>r.addEventListener('change',()=>{catTouched=true;}));
+ document.getElementById('exName').addEventListener('input',ev=>{if(!catTouched)setCat(guessCat(ev.target.value));});
+ document.querySelectorAll('.quick-chips .chip').forEach(ch=>ch.onclick=()=>{document.getElementById('exName').value=ch.dataset.n;setCat(ch.dataset.c);catTouched=true;document.getElementById('exAmount').focus();});
+ if(!e&&!isMobile())document.getElementById('exName').focus();}
+function saveExpense(id){const name=document.getElementById('exName').value.trim(),amount=Number(document.getElementById('exAmount').value);
+ if(!name){toast('Bitte eintragen, was gekauft wurde.','error');return;}if(!(amount>0)){toast('Bitte einen Betrag größer als 0 eintragen.','error');return;}
+ db.expenses||=[];const old=id?db.expenses.find(x=>String(x.id)===String(id)):null;
+ const obj={...(old||{}),id:old?.id??('ex-'+uid()),year:old?.year??year,name,amount:Math.round(amount*100)/100,cat:document.querySelector('input[name=exCat]:checked').value,date:document.getElementById('exDate').value,legacy:false,updatedAt:Date.now()};
+ if(old)db.expenses[db.expenses.indexOf(old)]=obj;else db.expenses.push(obj);
+ save();closeModal();render();toast(old?'Ausgabe geändert':'Ausgabe eingetragen','ok');}
+function deleteExpense(id){const e=(db.expenses||[]).find(x=>String(x.id)===String(id));if(!e)return;if(!confirm(`Ausgabe wirklich löschen?\n\n${e.name}: ${eur(e.amount)}`))return;tomb('expenses',e.id);db.expenses=db.expenses.filter(x=>x!==e);save();closeModal();render();toast('Ausgabe gelöscht','ok');}
 
 /* ================= Einstellungen ================= */
 let lastCloudMsg='Die App gleicht sich automatisch mit Dropbox ab.';
@@ -900,10 +1015,10 @@ function buildExportSheets(){
  const H=t=>({v:t,s:XL.HEAD}),E=n=>({v:Number(n)||0,s:XL.EUR}),D=iso=>iso?{v:iso,date:true}:'',N=n=>Math.round((Number(n)||0)*1000)/1000;
  const years=[...new Set([...Object.keys(db.costs||{}),...db.orders.map(o=>String(o.year))])].map(Number).filter(Number.isFinite).sort((a,b)=>b-a);
  const now=new Date(),sheets=[];
- const ov=[[{v:`Eierlikör Verkauf – Stand vom ${now.toLocaleDateString('de-DE')}, ${now.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr`,s:XL.TITLE}],[],[H('Jahr'),H('Umsatz Verkäufe'),H('Kassenstand (bezahlt)'),H('noch nicht bezahlt'),H('davon abgegeben'),H('Verkaufte Flaschen'),H('Verkaufte Liter'),H('Verschenkte Flaschen'),H('Einträge noch offen')]];
- for(const y of years){const s=stats(y);ov.push([y,E(s.revenue),E(s.paidRevenue),E(s.unpaidRevenue),E(s.deliveredRevenue),s.salesBottles,N(s.salesLitres),s.giftBottles,s.open]);}
+ const ov=[[{v:`Eierlikör Verkauf – Stand vom ${now.toLocaleDateString('de-DE')}, ${now.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr`,s:XL.TITLE}],[],[H('Jahr'),H('Umsatz Verkäufe'),H('Kassenstand (bezahlt)'),H('noch nicht bezahlt'),H('Ausgaben'),H('Gewinn (Kasse minus Ausgaben)'),H('davon abgegeben'),H('Verkaufte Flaschen'),H('Verkaufte Liter'),H('Verschenkte Flaschen'),H('Einträge noch offen')]];
+ for(const y of years){const s=stats(y);const exT=sum(expensesFor(y),e=>e.amount);ov.push([y,E(s.revenue),E(s.paidRevenue),E(s.unpaidRevenue),E(exT),E(s.paidRevenue-exT),E(s.deliveredRevenue),s.salesBottles,N(s.salesLitres),s.giftBottles,s.open]);}
  if(dirty&&tokenData)ov.push([],['Hinweis: Enthält auch Änderungen, die noch nicht in Dropbox gespeichert sind.']);
- sheets.push({name:'Übersicht',rows:ov,widths:[10,17,20,18,17,17,15,19,18],header:2});
+ sheets.push({name:'Übersicht',rows:ov,widths:[10,17,20,18,13,26,17,17,15,19,18],header:2});
  const ord=[[H('Jahr'),H('Bestelldatum'),H('Art'),H('Name / Empfänger'),H('Menge'),H('Größe (ml)'),H('Preis je Flasche'),H('Betrag'),H('Bezahlt'),H('Bezahlt am'),H('Abgegeben'),H('Abgabedatum'),H('Bemerkung')]];
  const list=[...db.orders].sort((a,b)=>(Number(b.year)-Number(a.year))||String(a.date||'9999').localeCompare(String(b.date||'9999'))||String(a.name||'').localeCompare(String(b.name||''),'de'));
  for(const o of list){const sale=o.type==='Verkauf';ord.push([Number(o.year)||'',D(o.date),o.bonus?'Geschenk (gratis zum Kauf)':o.type||'',o.name||'',Number(o.qty)||0,Math.round(Number(o.size)*1000),sale?E(o.unitPrice):'',sale?E((Number(o.qty)||0)*(Number(o.unitPrice)||0)):'',sale?(o.paid?'Ja':'Nein'):'',sale&&o.paid?D(o.paidDate):'',o.delivered?'Ja':'Nein',D(o.deliveredDate),o.note||'']);}
@@ -914,17 +1029,17 @@ function buildExportSheets(){
  const mv=[[H('Jahr'),H('Datum'),H('Art'),H('Größe (ml)'),H('Anzahl'),H('Notiz')]];
  for(const a of [...(db.stockAdjustments||[])].sort((a,b)=>(Number(b.year)-Number(a.year))||String(a.date||'').localeCompare(String(b.date||''))))mv.push([Number(a.year)||'',D(a.date),a.batchId||a.type==='production'?'Produktion':'Korrektur',Math.round(Number(a.size)*1000),Number(a.delta)||0,a.note||'']);
  sheets.push({name:'Lagerbewegungen',rows:mv,widths:[8,13,13,11,10,40],header:0,filter:true});
+ const exs=[[H('Jahr'),H('Datum'),H('Was'),H('Art'),H('Betrag')]];
+ for(const y of years)for(const e of [...expensesFor(y)].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))))exs.push([y,D(e.date),e.name||'',CATS[e.cat]||'Sonstiges',E(e.amount)]);
+ sheets.push({name:'Ausgaben',rows:exs,widths:[8,13,42,16,13],header:0,filter:true});
  const kc=[];
- for(const y of years){const p=db.costs[String(y)]?.planning||(EXCEL_COSTS[String(y)]?excelPlanForYear(y):null);if(!p)continue;const n=calcNumbers(p,y);
-  kc.push([{v:`Kalkulation ${y}`,s:XL.TITLE}],['Geplante Menge (Liter)',N(p.litres)]);if(p.sourceNote)kc.push([p.sourceNote]);kc.push([]);
-  kc.push([H('Zutat'),H('Packungsmenge'),H('Einheit'),H('Preis je Packung'),H('Verwendet'),H('Einheit'),H('Kosten (verbraucht)')]);
-  for(const x of p.ingredients||[]){const pq=calcUnitBase(x.packQty,x.packUnit),uq=calcUnitBase(x.usedQty,x.usedUnit),ok=pq>0&&calcUnitFamily(x.packUnit)===calcUnitFamily(x.usedUnit);kc.push([x.name||'',x.packQty===''?'':N(x.packQty),x.packUnit||'',x.packPrice===''?'':E(x.packPrice),x.usedQty===''?'':N(x.usedQty),x.usedUnit||'',ok?E(uq/pq*(Number(x.packPrice)||0)):'']);}
-  kc.push([],[H('Flaschengröße'),H('Geplante Stück'),H('Stück je Packung'),H('Packungspreis'),H('Deckel/Etikett je Stück'),H('Verkaufspreis'),H('Stückkosten (kalkuliert)')]);
-  for(const b of p.packaging||[])kc.push([bottleLabel(b.size),Number(b.plannedQty)||0,Number(b.packQty)||0,E(b.packPrice),E(b.extrasPerBottle),E(b.salePrice),Number(p.litres)?E(n.unitCosts[String(b.size)]):'']);
-  if((p.other||[]).length){kc.push([],[H('Weitere Kosten'),H('Betrag')]);for(const x of p.other)kc.push([x.name||'',E(x.amount)]);}
-  kc.push([],['Zutaten (verbraucht)',E(n.ingredientCost)],['Verpackung inkl. Etiketten',E(n.packagingCost)],['Weitere Kosten',E(n.otherCost)],[{v:'Herstellungskosten gesamt',s:XL.BOLD},{v:n.totalCost,s:XL.BOLDEUR}],['Geplanter Umsatz (alle Flaschen verkauft)',E(n.plannedRevenue)],[{v:'Geplanter Gewinn',s:XL.BOLD},{v:n.plannedRevenue-n.totalCost,s:XL.BOLDEUR}],[],[]);}
- if(!kc.length)kc.push(['Noch keine Kalkulation gespeichert.']);
- sheets.push({name:'Kalkulation',rows:kc,widths:[40,16,10,16,14,10,22]});
+ for(const y of years){const k=seasonCalc(y);if(!k.total&&!k.s.revenue)continue;
+  kc.push([{v:`Kalkulation ${y}`,s:XL.TITLE}],['Ausgaben gesamt',E(k.total)],['davon Zutaten',E(k.zut)],['davon Flaschen & Co.',E(k.fl)],['davon Sonstiges',E(k.son)],['Menge (Liter)',k.litres?N(k.litres):''],['Kosten je Liter',k.litres?E(k.perLitre):''],['Aufschlag',k.markup],[]);
+  kc.push([H('Flaschengröße'),H('Leere Flasche'),H('Kosten je Flasche'),H('Vorschlag'),H('Euer Preis'),H('Gewinn je Flasche')]);
+  for(const x of k.sizes)kc.push([bottleLabel(x.size),x.piece?E(x.piece):'',k.litres?E(x.cost):'',x.suggest?E(x.suggest):'',E(x.price),k.litres?E(x.gain):'']);
+  kc.push([],['Einnahmen, bezahlt',E(k.s.paidRevenue)],['Verkauft, noch nicht bezahlt',E(k.s.unpaidRevenue)],[{v:'Gewinn in der Kasse (bezahlt minus Ausgaben)',s:XL.BOLD},{v:k.cashProfit,s:XL.BOLDEUR}],['Gewinn, wenn alle offenen zahlen',E(k.allProfit)],['Gewinn, wenn alles verkauft ist',E(k.forecast)],[],[]);}
+ if(!kc.length)kc.push(['Noch keine Ausgaben oder Verkäufe erfasst.']);
+ sheets.push({name:'Kalkulation',rows:kc,widths:[44,16,18,14,14,18]});
  const rc=[[H('Zutat'),H('Menge für 5 Liter'),H('Einheit')]];for(const i of db.recipe||[])rc.push([i.name||'',N(i.qty),unitShort(i.unit)]);
  sheets.push({name:'Rezept',rows:rc,widths:[24,18,10],header:0});
  return sheets;}
@@ -948,18 +1063,19 @@ function updateCloudUI(){const sync=document.getElementById('sync');if(!sync)ret
  sync.dataset.state=state;document.getElementById('syncLong').textContent=long;document.getElementById('syncShort').textContent=short;
  document.getElementById('connectBtn').hidden=!!tokenData;const sb=document.getElementById('syncBtn');sb.hidden=!tokenData;sb.disabled=syncing;
  const keyField=document.getElementById('appKey');if(keyField&&document.activeElement!==keyField)keyField.value=LS.get(keyKey)||'';}
-function refreshView(){const a=document.activeElement,typing=a&&a.closest&&a.closest('main')&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName);if(document.body.classList.contains('modal-open')||typing||page==='costs'){pendingRender=true;return;}pendingRender=false;render();}
+function refreshView(){const a=document.activeElement,typing=a&&a.closest&&a.closest('main')&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName);if(document.body.classList.contains('modal-open')||typing){pendingRender=true;return;}pendingRender=false;render();}
 document.addEventListener('focusout',()=>{if(pendingRender)setTimeout(()=>{if(pendingRender)refreshView();},0);});
 /* Zusammenführen: pro Eintrag gewinnt die zuletzt gemachte Änderung, Gelöschtes bleibt gelöscht. */
 const itemKey=x=>String(x.id??JSON.stringify(x));
 function tomb(kind,key){db.deleted||={};(db.deleted[kind]||=[]).push(String(key));}
 function mergeDb(local,remote){const out={...local,...remote};
- const dead=k=>new Set([...(local.deleted?.[k]||[]),...(remote.deleted?.[k]||[])]);const del={orders:dead('orders'),stock:dead('stock'),batches:dead('batches')};
- out.deleted={orders:[...del.orders],stock:[...del.stock],batches:[...del.batches]};
+ const dead=k=>new Set([...(local.deleted?.[k]||[]),...(remote.deleted?.[k]||[])]);const del={orders:dead('orders'),stock:dead('stock'),batches:dead('batches'),expenses:dead('expenses')};
+ out.deleted={orders:[...del.orders],stock:[...del.stock],batches:[...del.batches],expenses:[...del.expenses]};
  const mergeList=(a=[],b=[],gone)=>{const m=new Map();for(const x of b)m.set(itemKey(x),x);for(const x of a){const k=itemKey(x),r=m.get(k);if(!r||(Number(x.updatedAt)||0)>(Number(r.updatedAt)||0))m.set(k,x);}return [...m.values()].filter(x=>!gone.has(itemKey(x)));};
  out.orders=mergeList(local.orders,remote.orders,del.orders);
  out.stockAdjustments=mergeList(local.stockAdjustments,remote.stockAdjustments,del.stock);
  out.productionBatches=mergeList(local.productionBatches,remote.productionBatches,del.batches);
+ out.expenses=mergeList(local.expenses,remote.expenses,del.expenses);
  out.costs={...(remote.costs||{})};for(const [y,c] of Object.entries(local.costs||{})){const r=out.costs[y];if(!r||(Number(c.updatedAt)||0)>(Number(r.updatedAt)||0))out.costs[y]=c;}
  out.recipe=remote.recipe?.length?remote.recipe:local.recipe;return out;}
 function redirectUri(){return location.origin+location.pathname;}
